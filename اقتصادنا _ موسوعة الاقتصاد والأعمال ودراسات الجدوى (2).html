@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="اقتصادنا" />
+  <meta name="application-name" content="اقتصادنا" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23064e3b'/%3E%3Cpath d='M64 26L26 46v8h76v-8L64 26zm-26 36v32h12V62H38zm20 0v32h12V62H58zm20 0v32h12V62H78zM24 98v8h80v-8H24z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23064e3b'/%3E%3Cpath d='M64 26L26 46v8h76v-8L64 26zm-26 36v32h12V62H38zm20 0v32h12V62H58zm20 0v32h12V62H78zM24 98v8h80v-8H24z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <title>اقتصادنا | موسوعة الاقتصاد والأعمال ودراسات الجدوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    body { overflow-x: hidden; }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
+    }
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.24), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(217, 119, 6, 0.20), transparent 42%),
+        linear-gradient(135deg, #022c22 0%, #064e3b 50%, #0f172a 100%);
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; }
+    .accordion-item.open .accordion-content { max-height: 500px; }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-icon { transition: transform 0.25s ease; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col pb-20 lg:pb-0">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Top Navigation (6 Balanced Pillars × 3 Specialties = 18 Sections) -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Brand -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2 shrink-0 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
+          </div>
+          <div class="text-right leading-tight">
+            <div class="text-base sm:text-lg font-extrabold text-brand-900 dark:text-brand-200 tracking-tight">اقتصادنا</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 hidden xl:block">معرفة مالية لمستقبل أفضل</div>
+          </div>
+        </button>
+
+        <!-- Desktop 6 Balanced Pillars Navigation -->
+        <nav class="hidden lg:flex items-center gap-0.5" aria-label="التنقل الرئيسي">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-700 dark:hover:text-brand-300 transition whitespace-nowrap">
+            الرئيسية
+          </button>
+          <div id="desktop-nav-pillars" class="flex items-center gap-0.5"></div>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openInstallModal()" title="تثبيت التطبيق على جهازك" class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition shadow-sm">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">تثبيت</span>
+          </button>
+          <button type="button" onclick="openSearchModal()" title="بحث شامل في المنصة" class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span class="hidden xl:inline">بحث...</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" title="تبديل المظهر" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" aria-label="تبديل الوضع الليلي والنهاري">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="القائمة">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 max-h-[80vh] overflow-y-auto px-4 py-4 space-y-3">
+      <button type="button" onclick="navigateTo('home'); closeMobileMenu();" class="w-full text-right flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 font-bold text-sm">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        الصفحة الرئيسية
+      </button>
+      <div id="mobile-nav-pillars" class="space-y-3"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-content" class="flex-1"></main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-14 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-8">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-white font-extrabold text-lg">اقتصادنا</div>
+              <div class="text-xs text-brand-300">معرفة مالية لمستقبل أفضل</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            منصة عربية شاملة تتجاوز العمل المصرفي التقليدي لتغطي الاقتصاد الكلي والإسلامي، الأنظمة الاقتصادية العالمية، مجالات الأعمال والريادة، المحاسبة والتقييم المالي، دراسات الجدوى التفاعلية، والأسواق المالية.
+          </p>
+        </div>
+        <div id="footer-pillars" class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5"></div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>جميع المحتويات والدراسات والأدوات في «اقتصادنا» لأغراض تعليمية وتثقيفية، وليست فتوى شرعية ولا نصيحة استثمارية.</div>
+        <div>© 2027 منصة اقتصادنا للمعرفة المالية والأعمال</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Search Modal -->
+  <div id="search-modal" onclick="if(event.target===this) closeSearchModal()" class="hidden fixed inset-0 z-[90] bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4 no-print">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden fade-in">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
+        <i data-lucide="search" class="w-5 h-5 text-brand-600"></i>
+        <input id="global-search-input" type="text" placeholder="ابحث عن مصطلح، دراسة جدوى، نسبة مالية، عقد، نظام اقتصادي..." class="flex-1 bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none text-sm sm:text-base" oninput="handleGlobalSearch(this.value)" />
+        <button type="button" onclick="closeSearchModal()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">إغلاق</button>
+      </div>
+      <div id="global-search-results" class="max-h-96 overflow-y-auto p-3 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. BALANCED ARCHITECTURE: 6 PILLARS × 3 SPECIALTIES = 18
+    // =========================================================
+    const PILLARS = [
+      {
+        id: 'economy',
+        title: 'الاقتصاد والأنظمة',
+        shortTitle: 'الاقتصاد والأنظمة',
+        icon: 'bar-chart-3',
+        description: 'الاقتصاد الكلي والجزئي، مقاصد وقواعد الاقتصاد الإسلامي، ومقارنة الأنظمة الاقتصادية العالمية.',
+        sections: [
+          { id: 'general-economy', title: 'الاقتصاد العام', icon: 'trending-up', desc: '12 مفهوماً: التضخم، العرض والطلب، الدورات، والاستدامة' },
+          { id: 'islamic-economy', title: 'الاقتصاد الإسلامي', icon: 'compass', desc: '12 محوراً: المقاصد، المحظورات، الزكاة، الصكوك، والقواعد الفقهية' },
+          { id: 'comparison', title: 'الأنظمة والمقارنة', icon: 'scale', desc: 'الرأسمالية، الاشتراكية، المختلط، الإسلامي، وFinTech' }
+        ]
+      },
+      {
+        id: 'banking',
+        title: 'المصارف والأسواق',
+        shortTitle: 'المصارف والأسواق',
+        icon: 'landmark',
+        description: 'عقود التمويل الإسلامي، المصارف التقليدية وأسواق المال والتأمين، وإدارة المخاطر والحوكمة.',
+        sections: [
+          { id: 'islamic-banks', title: 'المصارف الإسلامية', icon: 'building-2', desc: '9 عقود تمويلية مع التطبيق والمحاسبة والمخاطر' },
+          { id: 'conventional-banks', title: 'المصارف والأسواق المالية', icon: 'line-chart', desc: 'الحسابات، الأسهم، السندات، الصناديق، والمشتقات' },
+          { id: 'bank-management', title: 'إدارة الأموال والحوكمة', icon: 'shield-check', desc: 'LCR، NSFR، بازل 3، التدقيق، ومكافحة غسل الأموال' }
+        ]
+      },
+      {
+        id: 'business',
+        title: 'الأعمال والريادة',
+        shortTitle: 'الأعمال والريادة',
+        icon: 'briefcase',
+        description: 'تخصصات تتجاوز العمل المصرفي: إدارة الأعمال، المحاسبة والتحليل المالي، والتمويل المؤسسي والاستثمار.',
+        sections: [
+          { id: 'business-mgmt', title: 'إدارة الأعمال والنماذج', icon: 'layout-grid', desc: 'نموذج العمل، سلاسل الإمداد، التسعير، الامتياز، وPPP' },
+          { id: 'accounting', title: 'المحاسبة والتحليل المالي', icon: 'file-spreadsheet', desc: 'القوائم المالية، النسب، رأس المال العامل، وحاسبة النسب' },
+          { id: 'investment', title: 'التمويل والتقييم والاستثمار', icon: 'gem', desc: 'القيمة الزمنية، رأس المال الجريء، الاندماج، وإدارة الثروات' }
+        ]
+      },
+      {
+        id: 'feasibility',
+        title: 'دراسات الجدوى',
+        shortTitle: 'دراسات الجدوى',
+        icon: 'clipboard-check',
+        description: 'منهجية إعداد دراسات الجدوى خطوة بخطوة، حاسبة ومولّد تفاعلي كامل، ونماذج مشاريع واقعية جاهزة.',
+        sections: [
+          { id: 'feasibility-guide', title: 'منهجية دراسات الجدوى', icon: 'map', desc: '8 مراحل: السوقية، الفنية، المالية، القانونية، والمخاطر' },
+          { id: 'feasibility-builder', title: 'مولّد وحاسبة الجدوى', icon: 'calculator', desc: 'NPV، نقطة التعادل، فترة الاسترداد، ROI، وتحليل الحساسية' },
+          { id: 'feasibility-templates', title: 'نماذج دراسات جاهزة', icon: 'folder-kanban', desc: '3 نماذج مشاريع قابلة للتحميل داخل الحاسبة فوراً' }
+        ]
+      },
+      {
+        id: 'tools-learning',
+        title: 'الأدوات والتعلم',
+        shortTitle: 'الأدوات والتعلم',
+        icon: 'graduation-cap',
+        description: 'الحاسبات المالية ومقارنة العروض، الدروس القصيرة والتوعية مع اختبار شامل، والقاموس الموحّد.',
+        sections: [
+          { id: 'calculators', title: 'الحاسبات ومقارنة العروض', icon: 'percent', desc: 'المرابحة والقرض، الزكاة، الفائدة، ومقارنة العرضين' },
+          { id: 'learning-hub', title: 'الدروس والاختبار', icon: 'check-circle-2', desc: '4 دروس + 6 محاور توعوية + اختبار من 15 سؤالاً' },
+          { id: 'glossary', title: 'القاموس المالي الشامل', icon: 'book-marked', desc: 'بحث فوري وتصنيف لجميع مصطلحات الموسوعة' }
+        ]
+      },
+      {
+        id: 'services',
+        title: 'الخدمات والمصادر',
+        shortTitle: 'الخدمات والمصادر',
+        icon: 'globe',
+        description: 'المساعد التعليمي الذكي، أسئلة العملاء والأخبار والجهات الرسمية، ولوحة إدارة المحتوى.',
+        sections: [
+          { id: 'assistant', title: 'المساعد الذكي', icon: 'sparkles', desc: 'إجابات تعليمية فورية من جميع أقسام الموسوعة' },
+          { id: 'faq-sources', title: 'الأسئلة والأخبار والمصادر', icon: 'newspaper', desc: '11 سؤالاً شائعاً + الأخبار + 6 روابط رسمية' },
+          { id: 'admin', title: 'لوحة الإدارة', icon: 'settings', desc: 'نشر وإدارة الأخبار الرسمية بروابط HTTPS' }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. EXPANDED KNOWLEDGE BASE
+    // =========================================================
+    const GENERAL_ECONOMY = [
+      {
+        title: 'التضخم', icon: 'trending-up',
+        summary: 'ارتفاع عام ومستمر في الأسعار يضعف القوة الشرائية.',
+        explanation: 'عندما يرتفع المستوى العام للأسعار في السوق، يشتري المبلغ نفسه من النقود كمية أقل من السلع والخدمات. تراقب البنوك المركزية التضخم وتستخدم السياسة النقدية للحفاظ على استقرار الأسعار.',
+        example: 'إذا كانت سلة سلع تكلف 100 وأصبحت بعد سنة 108، فمعدل التضخم 8%.'
+      },
+      {
+        title: 'أسعار الصرف', icon: 'arrow-left-right',
+        summary: 'قيمة عملة مقابل أخرى، وتتأثر بالعرض والطلب وسياسة البنك المركزي.',
+        explanation: 'يعكس سعر الصرف قوة العملة المحلية مقارنة بالأجنبية، ويتأثر بالميزان التجاري وتدفقات الاستثمار ومعدلات التضخم والفائدة والاحتياطيات الأجنبية.',
+        example: 'ارتفاع سعر صرف العملة الأجنبية يزيد تكلفة الاستيراد لكنه قد يدعم تنافسية الصادرات المحلية.'
+      },
+      {
+        title: 'السياسة النقدية والمالية', icon: 'sliders-horizontal',
+        summary: 'النقدية يديرها البنك المركزي بالفائدة والسيولة. المالية تديرها الحكومة بالإنفاق والضرائب.',
+        explanation: 'السياسة النقدية تتحكم في المعروض النقدي وأسعار الفائدة والاحتياطي الإلزامي، بينما تستخدم السياسة المالية الموازنة العامة لتوجيه الإنفاق الاستثماري والتشغيلي والضرائب.',
+        example: 'رفع الفائدة أداة نقدية لكبح التضخم، وزيادة الإنفاق على الطرق والكهرباء أداة مالية لتحفيز النمو.'
+      },
+      {
+        title: 'الناتج المحلي', icon: 'pie-chart',
+        summary: 'قيمة السلع والخدمات النهائية المنتجة داخل البلد خلال فترة.',
+        explanation: 'يُقاس الناتج المحلي الإجمالي (GDP) لحساب حجم الاقتصاد ومعدل نموه الحقيقي بعد استبعاد أثر التضخم، مع احتساب السلع النهائية فقط لمنع الازدواجية.',
+        example: 'يُحسب ثمن الخبز النهائي دون جمع ثمن القمح والدقيق المبيعين لإنتاجه مرة أخرى.'
+      },
+      {
+        title: 'البطالة', icon: 'users',
+        summary: 'نسبة الباحثين عن عمل ولا يجدونه من القوة العاملة.',
+        explanation: 'تشمل البطالة الاحتكاكية (الانتقال بين وظائف)، والهيكلية (فجوة المهارات)، والدورية (بسبب الركود الاقتصادي).',
+        example: 'إذا كانت القوة العاملة 1000 شخص وعدد العاطلين الباحثين عن عمل 100، فمعدل البطالة 10%.'
+      },
+      {
+        title: 'الأسواق المالية', icon: 'line-chart',
+        summary: 'سوق تتداول فيها الأسهم والسندات والصكوك وغيرها.',
+        explanation: 'تنقسم إلى سوق أولية (إصدارات جديدة لجمع التمويل) وسوق ثانوية (تداول الأوراق المالية بين المستثمرين لتوفير السيولة والتسعير العادل).',
+        example: 'اكتتاب شركة في البورصة يحدث في السوق الأولية، وتداول سهمها يومياً يحدث في السوق الثانوية.'
+      },
+      {
+        title: 'العرض والطلب والمرونة', icon: 'activity',
+        summary: 'تفاعل رغبة المشترين وقدرة المنتجين هو المحرك الأساسي لتحديد الأسعار.',
+        explanation: 'يرتفع السعر غالباً عند زيادة الطلب أو نقص العرض. وتقيس «المرونة السعرية» مدى استجابة الكمية المطلوبة لتغير السعر (السلع الأساسية أقل مرونة من الكماليات).',
+        example: 'ارتفاع سعر الدواء لا يقلل الطلب عليه كثيراً (طلب غير مرن)، بخلاف السفر السياحي (طلب مرن).'
+      },
+      {
+        title: 'الدورات الاقتصادية', icon: 'repeat',
+        summary: 'تقلّب النشاط الاقتصادي بين التوسّع والذروة والانكماش والانتعاش.',
+        explanation: 'تمر الاقتصادات بمراحل نمو وازدهار يعقبها تباطؤ أو ركود ثم تعافٍ. فهم المرحلة الحالية يساعد الشركات على ضبط التوسّع والمخزون والمشاريع.',
+        example: 'في مرحلة التوسّع يرتفع الاستثمار والتوظيف، وفي الركود تتجه الحكومات للتحفيز المالي والنقدي.'
+      },
+      {
+        title: 'ميزان المدفوعات والميزان التجاري', icon: 'globe',
+        summary: 'سجل شامل لكل المعاملات المالية والسلعية بين البلد والعالم الخارجي.',
+        explanation: 'يقيس الميزان التجاري الفرق بين الصادرات والواردات (فائض أو عجز)، بينما يشمل ميزان المدفوعات أيضاً الخدمات والتحويلات والاستثمار الأجنبي المباشر.',
+        example: 'إذا صدّر البلد بضائع بـ 80 واستورد بـ 60، فالميزان التجاري يحقق فائضاً قدره 20.'
+      },
+      {
+        title: 'التجارة الدولية والكمارك', icon: 'ship',
+        summary: 'تبادل السلع والخدمات عبر الحدود تحكمه الاتفاقيات والرسوم الجمركية.',
+        explanation: 'تستفيد الدول من الميزة النسبية في الإنتاج، بينما تُستخدم الرسوم الجمركية والحصص أحياناً لحماية الصناعة المحلية أو زيادة الإيرادات الحكومية.',
+        example: 'فرض تعريفة جمركية على سلعة مستوردة يرفع سعرها المحلي لحماية المنتج الوطني.'
+      },
+      {
+        title: 'الضرائب والدعم الحكومي', icon: 'receipt',
+        summary: 'أدوات لإعادة توزيع الدخل وتمويل الخدمات العامة وتوجيه السوق.',
+        explanation: 'تشمل الضرائب المباشرة (كضريبة الدخل والشركات) وغير المباشرة (كضريبة المبيعات والقيمة المضافة). أما الدعم فيستهدف خفض كلفة السلع الأساسية أو تحفيز قطاعات إنتاجية.',
+        example: 'توجيه الدعم للطاقة النظيفة يشجع الشركات والمواطنين على الاستثمار في الطاقة الشمسية.'
+      },
+      {
+        title: 'الاقتصاد الأخضر والمستدام (ESG)', icon: 'leaf',
+        summary: 'نموذج اقتصادي يوازن بين الربح وحماية البيئة والمسؤولية الاجتماعية والحوكمة.',
+        explanation: 'تزايد اعتماد المستثمرين والمصارف الدولية على معايير الاستدامة (ESG) عند تقييم المشاريع ومنح التمويلات طويلة الأجل أو إصدار السندات والصكوك الخضراء.',
+        example: 'مشروع تدوير النفايات أو الطاقة الشمسية يحصل غالباً على فرص تمويل وتصنيف استدامة أفضل.'
+      }
+    ];
+
+    const ISLAMIC_ECONOMY = [
+      { title: 'الأسس والمقاصد', icon: 'compass', summary: 'العدل وحفظ المال وتداوله، والاستخلاف.', explanation: 'يقوم الاقتصاد الإسلامي على اعتبار المال أمانة واستخلافاً، ويهدف إلى تحقيق العدل ومنع الاكتناز وضمان تداول الثروة في الاقتصاد الحقيقي المنتج.' },
+      { title: 'الربا والغرر والميسر', icon: 'ban', summary: 'الربا زيادة محرمة، والغرر جهالة مؤثرة، والميسر قمار.', explanation: 'إطار أخلاقي وقانوني يمنع استغلال الحاجة أو التعاقد على مجهول يفضي للنزاع أو الدخول في مقامرات لا تضيف قيمة إنتاجية.' },
+      { title: 'الزكاة', icon: 'heart-handshake', summary: 'فريضة في المال إذا بلغ النصاب بشروطها.', explanation: 'أداة تكافل مالي واقتصادي تعيد تدوير جزء من الثروة الراكدة لصالح الفئات المستحقة، وتخفف الفقر وتحفز الاستهلاك المتوازن.' },
+      { title: 'الوقف', icon: 'landmark', summary: 'حبس الأصل وتسبيل منفعته.', explanation: 'مؤسسة استثمارية اجتماعية مستدامة تموّل التعليم والصحة والبنية التحتية من عوائد أصول محبوسة لا تُباع ولا تُوهب.' },
+      { title: 'الصكوك', icon: 'layers', summary: 'حصص شائعة في أصول أو منافع أو مشاريع.', explanation: 'أداة سوق مال إسلامية تموّل المشاريع الكبرى، ويمتلك حامل الصك حصة حقيقية في الأصل أو المنفعة بدلاً من مجرد سند دين بفائدة.' },
+      { title: 'التكافل', icon: 'umbrella', summary: 'تعاون المشتركين على تحمل الأضرار.', explanation: 'نظام تأمين تعاوني يفصل بين صندوق المشتركين وحساب الشركة المديرة (بوكالة أو مضاربة) لتحقيق الحماية من المخاطر بضوابط شرعية.' },
+      { title: 'هيئات الرقابة الشرعية', icon: 'check-square', summary: 'تعتمد العقود وتراجع التطبيق.', explanation: 'تضمن استقلال الرقابة الشرعية داخل المؤسسات المالية عبر إجازة المنتجات والتدقيق الدوري على التنفيذ الفعلي.' },
+      { title: 'AAOIFI و IFSB', icon: 'award', summary: 'الأولى تصدر معايير شرعية ومحاسبية، والثاني معايير رقابية واحترازية.', explanation: 'تسهم المؤسستان في توحيد الممارسات المالية الإسلامية دولياً وتعزيز ثقة الأسواق والبنوك المركزية.' },
+      { title: 'القواعد الفقهية المالية', icon: 'scale', summary: 'مثل: الغنم بالغرم، والخراج بالضمان، والأصل في العقود الرضا.', explanation: 'تضبط هذه القواعد توزيع المخاطر؛ فمن يستحق العائد يجب أن يتحمل مخاطر الخسارة أو الضمان المرتبط به.' },
+      { title: 'التمويل الاجتماعي الإسلامي', icon: 'users', summary: 'تكامل الزكاة والوقف والصدقات والقرض الحسن لدعم التنمية.', explanation: 'يقدم نموذجاً متكاملاً لمكافحة الفقر وتمويل المشاريع متناهية الصغر دون إثقال المستفيدين بديون مركّبة.' },
+      { title: 'التورق والتمويل السلعي', icon: 'package', summary: 'شراء سلعة بثمن مؤجل ثم بيعها لطرف ثالث للحصول على سيولة نقدية.', explanation: 'يتطلب ضوابط صارمة تمنع الصورية وتضمن انتقال الملكية والقبض الحقيقي واختلاف المشتري عن البائع الأول.' },
+      { title: 'الرقابة والأخلاق في السوق (الحسبة)', icon: 'eye', summary: 'حماية السوق من الغش والاحتكار والتدليس وضبط الموازين والمواصفات.', explanation: 'مفهوم تاريخي متقدم يوازي اليوم هيئات حماية المستهلك ومراقبة المنافسة ومنع الاحتكار.' }
+    ];
+
+    const ECONOMIC_SYSTEMS = [
+      {
+        name: 'النظام الرأسمالي', icon: 'building',
+        ownership: 'ملكية خاصة غالبة لعناصر الإنتاج.',
+        pricing: 'قوى السوق الحر (العرض والطلب).',
+        role: 'دور تنظيمي محدود للدولة مع تشجيع المنافسة.',
+        strength: 'حافز قوي للابتكار والكفاءة وجذب الاستثمار.',
+        challenge: 'توسع الفجوة بين الدخول وظهور الاحتكارات والأزمات الدورية.'
+      },
+      {
+        name: 'النظام الاشتراكي', icon: 'users',
+        ownership: 'ملكية عامة أو جماعية للموارد والمشاريع الكبرى.',
+        pricing: 'تخطيط مركزي تحدده الدولة للأسعار والإنتاج.',
+        role: 'دور واسع ومباشر للدولة في الإنتاج والتوزيع.',
+        strength: 'تقليص الفوارق الطبقية وتوفير الخدمات الأساسية.',
+        challenge: 'ضعف الحوافز الفردية وبطء الاستجابة لاحتياجات السوق.'
+      },
+      {
+        name: 'الاقتصاد المختلط', icon: 'git-merge',
+        ownership: 'تكامل بين القطاع الخاص والقطاع العام.',
+        pricing: 'آلية السوق مع تدخل تنظيمي عند الضرورة.',
+        role: 'الدولة تنظّم وتحمي المنافسة وتدير الخدمات الاستراتيجية.',
+        strength: 'يجمع مرونة القطاع الخاص وشبكات الأمان الاجتماعي.',
+        challenge: 'يتطلب حوكمة قوية لتجنب البيروقراطية أو تضارب المصالح.'
+      },
+      {
+        name: 'الاقتصاد الإسلامي', icon: 'compass',
+        ownership: 'ملكية مزدوجة (خاصة وعامة) مقيّدة بوظيفة اجتماعية.',
+        pricing: 'سوق حرة عادلة خالية من الاحتكار والربا والغرر.',
+        role: 'حفظ المقاصد وتفعيل الزكاة والوقف والرقابة الأخلاقية.',
+        strength: 'ربط التمويل بالاقتصاد الحقيقي وتحقيق التوازن الأخلاقي.',
+        challenge: 'يحتاج إلى تطوير تشريعات موحدة وابتكار أدوات استثمارية أوسع.'
+      }
+    ];
+
+    const SYSTEM_COMPARISON = [
+      { aspect: 'العلاقة مع العميل', conventional: 'دائن ومدين غالباً.', islamic: 'بائع أو شريك أو مؤجر أو وكيل.', note: 'تتغير الحقوق والمخاطر بتغيّر طبيعة العقد.' },
+      { aspect: 'مصدر الربح', conventional: 'فرق الفائدة والرسوم.', islamic: 'البيع والإيجار والمشاركة والرسوم.', note: 'يرتبط العائد بنشاط تجاري أو استثماري حقيقي.' },
+      { aspect: 'تحمل المخاطر', conventional: 'ينقلها غالباً للمقترض.', islamic: 'يتحمل مخاطر الملكية أو الشراكة.', note: 'القاعدة: الغنم بالغرم.' },
+      { aspect: 'التمويل', conventional: 'نقد بفائدة.', islamic: 'مرتبط بسلعة أو منفعة أو مشروع.', note: 'يحد من التوسع الائتماني الوهمي المنفصل عن الأصول.' },
+      { aspect: 'التعثر', conventional: 'فوائد تأخير.', islamic: 'لا زيادة ربحاً للمصرف، وقد يشترط تبرعاً للخير على المماطل.', note: 'لا تُحسب الغرامة ضمن أرباح المصرف.' }
+    ];
+
+    const ISLAMIC_CONTRACTS = [
+      { id: 'murabaha', title: 'المرابحة', tag: 'عقود البيوع', definition: 'بيع بثمن الشراء وربح معلوم', conditions: 'تملّك المصرف للسلعة وقبضها', steps: 'وعد، شراء، ثم بيع بأقساط', example: 'كلفة 1000 وربح 100، الثمن 1100', risks: 'تعثر العميل أو نكوله', explanation: 'أوسع العقود استخداماً لتمويل السلع والمعدات والسيارات، ويُشترط فيه تحقق الملكية والقبض قبل البيع.' },
+      { id: 'mudaraba', title: 'المضاربة', tag: 'عقود المشاركة', definition: 'مال من طرف وعمل من آخر', conditions: 'ربح بنسبة شائعة معلومة', steps: 'تمويل، استثمار، قسمة', example: 'ربح 200 بنسبة 60/40: لصاحب المال 120 وللعامل 80', risks: 'خسارة المال أو تقصير العامل', explanation: 'تجمع بين رأس المال والخبرة التشغيلية، وتُستخدم في الودائع الاستثمارية والصناديق.' },
+      { id: 'musharaka', title: 'المشاركة', tag: 'عقود المشاركة', definition: 'اشتراك في رأس المال والربح', conditions: 'الخسارة بقدر الحصص', steps: 'عقد، مساهمة، إدارة، قسمة', example: 'حصتان 70/30 وخسارة 100: 70 و30', risks: 'خسارة المشروع', explanation: 'مثالية لتمويل الشركات والمشاريع الإنتاجية والتجارية طويلة الأجل.' },
+      { id: 'diminishing-musharaka', title: 'المشاركة المتناقصة', tag: 'عقود المشاركة', definition: 'شراكة يشتري فيها العميل حصة المصرف تدريجياً', conditions: 'عقود الشراء مستقلة عن الشركة', steps: 'شراء مشترك، إيجار، شراء الحصص', example: 'عقار 100: المصرف 80 ويُشترى منه 8 سنوياً', risks: 'تغير قيمة الأصل أو التعثر', explanation: 'شائعة في التمويل العقاري وتمويل خطوط الإنتاج حتى التملك الكامل.' },
+      { id: 'ijara', title: 'الإجارة', tag: 'عقود المنافع', definition: 'بيع منفعة أصل بأجرة', conditions: 'ملك المؤجر للأصل وأجرة ومدة معلومة', steps: 'شراء، تأجير، وقد يليه تمليك', example: 'أجرة 50 لمدة 24 شهراً: 1200', risks: 'هلاك الأصل أو توقف الدفع', explanation: 'تتيح للمنشآت الانتفاع بالأصول الرأسمالية دون دفع قيمتها الكاملة دفعة واحدة.' },
+      { id: 'salam', title: 'السلم', tag: 'عقود البيوع', definition: 'ثمن مقدم لسلعة موصوفة مؤجلة', conditions: 'قبض الثمن كاملاً عند العقد', steps: 'دفع، انتظار، استلام', example: 'يدفع 900 لقمح يُستلم بعد 6 أشهر', risks: 'عدم التسليم أو تغير السعر', explanation: 'تموّل الإنتاج الزراعي والصناعي الموصوف مقدماً مع توفير سيولة فورية للمنتج.' },
+      { id: 'istisna', title: 'الاستصناع', tag: 'عقود البيوع', definition: 'عقد على صنع شيء موصوف', conditions: 'مواصفات واضحة، ويجوز تقسيط الثمن', steps: 'طلب، تصنيع، تسليم', example: 'بناء بكلفة 500 وثمن بيع 575', risks: 'التأخير أو مخالفة المواصفات', explanation: 'أداة محورية في المقاولات والبنية التحتية والمشاريع الهندسية والتصنيعية.' },
+      { id: 'wakala', title: 'الوكالة بالاستثمار', tag: 'عقود الخدمات', definition: 'المصرف وكيل يستثمر المال', conditions: 'أجرة معلومة وحدود للوكالة', steps: 'توكيل، استثمار، تسليم العائد', example: 'استثمار 1000 بأجرة 10', risks: 'الخسارة على الموكل ما لم يقصر الوكيل', explanation: 'تُستخدم بكثرة في إدارة السيولة بين المصارف الإسلامية والمحافظ المؤسسية.' },
+      { id: 'qard-hasan', title: 'القرض الحسن', tag: 'عقود التبرع', definition: 'قرض يُرد بمثله بلا زيادة', conditions: 'لا منفعة مشروطة للمقرض', steps: 'طلب، دراسة، تسديد', example: 'اقتراض 500 ورد 500', risks: 'عدم السداد', explanation: 'صيغة تكافلية لدعم الحالات الاجتماعية والمبادرات الإنسانية والمشاريع الصغيرة.' }
+    ];
+
+    const CONVENTIONAL_AND_MARKETS = [
+      { title: 'الحسابات', icon: 'wallet', cat: 'مصارف', summary: 'جارية للمعاملات اليومية، وتوفير للادخار.', explanation: 'تشكّل البوابة الأساسية للخدمات المصرفية، وتدعم المدفوعات والشيكات والتحويلات والادخار.' },
+      { title: 'الودائع', icon: 'piggy-bank', cat: 'مصارف', summary: 'تحت الطلب أو لأجل، وعائدها فائدة إن وجدت.', explanation: 'تحت الطلب توفر سيولة فورية، ولأجل تُربط لمدة معينة مقابل عائد أعلى.' },
+      { title: 'القروض', icon: 'banknote', cat: 'مصارف', summary: 'مبلغ يُسدد بفائدة على أقساط.', explanation: 'تشمل القروض الشخصية والسكنية والتجارية والصناعية وتُسعّر وفق المخاطر والآجال.' },
+      { title: 'البطاقات', icon: 'credit-card', cat: 'مصارف', summary: 'الخصم من رصيدك، والائتمانية دين يُسدد لاحقاً.', explanation: 'تسهّل الدفع الإلكتروني والسفر والتسوق؛ وتحتاج البطاقة الائتمانية انضباطاً في السداد.' },
+      { title: 'الاعتمادات المستندية', icon: 'file-text', cat: 'تجارة خارجية', summary: 'تعهد المصرف بالدفع للبائع مقابل مستندات مطابقة.', explanation: 'تضمن حقوق المستورد والمصدّر في صفقات التجارة الدولية.' },
+      { title: 'خطابات الضمان', icon: 'shield', cat: 'تجارة خارجية', summary: 'تعهد بالدفع للمستفيد إذا أخلّ العميل بالتزامه.', explanation: 'أداة أساسية في المناقصات الحكومية وعقود الإنشاءات والتوريد.' },
+      { title: 'الفائدة واحتسابها', icon: 'percent', cat: 'مصارف', summary: 'البسيطة: المبلغ × النسبة × المدة. المركبة: المبلغ × (1 + النسبة) أُس المدة، ناقص المبلغ.', explanation: 'الفائدة المركبة تُنمّي العائد (أو الدين) بوتيرة متسارعة عبر الزمن.' },
+      { title: 'الأسهم وحقوق الملكية', icon: 'trending-up', cat: 'أسواق مال', summary: 'حصص ملكية في الشركات تمنح أرباحاً موزّعة ونمواً رأسمالياً محتملاً.', explanation: 'تمثل ملكية جزئية في الشركة وحقاً في التصويت والأرباح الموزعة مع تحمل مخاطر السوق.' },
+      { title: 'السندات وأدوات الدين', icon: 'scroll-text', cat: 'أسواق مال', summary: 'أدوات دين تصدرها الحكومات أو الشركات مقابل كوبونات فائدة دورية.', explanation: 'تُعد أقل تقلباً عادة من الأسهم لكنها تخضع لمخاطر أسعار الفائدة ومخاطر الائتمان.' },
+      { title: 'صناديق الاستثمار (Mutual Funds & ETFs)', icon: 'layers', cat: 'أسواق مال', summary: 'أوعية تجمع أموال المستثمرين لشراء محفظة متنوعة بإدارة احترافية.', explanation: 'توفر تنويعاً فورياً بتكلفة دخول منخفضة، وتُتداول صناديق المؤشرات (ETFs) مباشرة في البورصة.' },
+      { title: 'المشتقات المالية', icon: 'git-branch', cat: 'أسواق مال', summary: 'عقود تستمد قيمتها من أصل آخر مثل العقود الآجلة والخيارات والمبادلات.', explanation: 'تُستخدم أساساً للتحوّط من تقلب الأسعار والعملات، لكن استخدامها للمضاربة يحمل مخاطر عالية جداً.' },
+      { title: 'التأمين التجاري وإعادة التأمين', icon: 'umbrella', cat: 'تأمين', summary: 'نقل المخاطر مقابل أقساط دورية لحماية الأفراد والشركات.', explanation: 'تتولى شركات إعادة التأمين تغطية جزء من المخاطر الكبرى التي تتجاوز قدرة شركة التأمين الواحدة.' },
+      { title: 'التأجير التمويلي والتخصيم', icon: 'truck', cat: 'تمويل شركات', summary: 'بدائل تمويل غير تقليدية للشركات لشراء المعدات أو تسييل الفواتير.', explanation: 'يساعد التخصيم (Factoring) الشركات على تحصيل سيولة فورية مقابل فواتيرها الآجلة.' }
+    ];
+
+    const BANK_MANAGEMENT = [
+      { title: 'مصادر الأموال واستخداماتها', icon: 'arrow-up-down', summary: 'المصادر: رأس المال والودائع. الاستخدامات: النقد والتمويل والاستثمار.', explanation: 'إدارة التوازن بين التكلفة والربحية والأمان هي جوهر العمل المصرفي.' },
+      { title: 'الأصول والخصوم (ALM)', icon: 'scale', summary: 'موازنة الآجال والعائد والكلفة.', explanation: 'تمنع فجوات الاستحقاق الخطرة بين الودائع قصيرة الأجل والتمويلات طويلة الأجل.' },
+      { title: 'السيولة (LCR و NSFR)', icon: 'droplets', summary: 'LCR لتغطية ضغط 30 يوماً، و NSFR للتمويل المستقر لسنة، والحد الأدنى لكل منهما 100%.', explanation: 'معايير أساسية لضمان قدرة المصرف على تلبية السحوبات والتزاماته دون تعثر.' },
+      { title: 'كفاية رأس المال (بازل 3)', icon: 'shield-alert', summary: 'الحد الأدنى 8% من الأصول المرجحة بالمخاطر، يضاف إليه هامش تحوط 2.5%.', explanation: 'وسادة أمان رأسمالية لامتصاص الخسائر غير المتوقعة وحماية المودعين.' },
+      { title: 'المخاطر المصرفية', icon: 'alert-triangle', summary: 'ائتمان: عدم السداد. سوق: تغير الأسعار. تشغيل: خلل أو احتيال.', explanation: 'تُقاس وتُراقب عبر اختبارات الضغط (Stress Testing) ونماذج تقييم المخاطر.' },
+      { title: 'المحفظة الاستثمارية', icon: 'briefcase', summary: 'تنويع يوازن العائد والمخاطرة والسيولة.', explanation: 'تقليل التركز في قطاع واحد أو عميل واحد يحمي الملاءة المالية.' },
+      { title: 'توزيع الأرباح الإسلامية', icon: 'pie-chart', summary: 'حسب مبلغ الوديعة ومدتها ونسبة المضاربة المتفق عليها.', explanation: 'يعتمد على الأرباح الفعلية المحققة للوعاء الاستثماري المشترك.' },
+      { title: 'عدم الالتزام الشرعي', icon: 'file-warning', summary: 'قد يبطل العقد أو يُجنّب ربحه ويضر السمعة.', explanation: 'يمثل خطراً تشغيلياً وسمعياً فريداً يتطلب تدقيقاً شرعياً مستمراً.' },
+      { title: 'الحوكمة والتدقيق الداخلي', icon: 'check-square', summary: 'فصل الصلاحيات والشفافية والمساءلة والرقابة المستقلة.', explanation: 'تحمي خطوط الدفاع الثلاثة المؤسسة من الأخطاء والتجاوزات وتدعم ثقة المساهمين والجهات الرقابية.' },
+      { title: 'مكافحة غسل الأموال (AML/KYC)', icon: 'user-check', summary: 'اعرف عميلك والتحقق من مصدر الأموال ورصد العمليات المشبوهة.', explanation: 'التزام دولي صارم يقي النظام المالي من الجرائم المالية والعقوبات.' },
+      { title: 'مؤشرات الأداء (ROA / ROE)', icon: 'bar-chart-2', summary: 'العائد على الأصول (ROA) والعائد على حقوق الملكية (ROE) وهامش الفائدة/الربح.', explanation: 'تُستخدم لمقارنة كفاءة تشغيل المصارف والشركات وقدرتها على توليد الأرباح من مواردها.' }
+    ];
+
+    // --- NEW PILLAR: BUSINESS & ENTREPRENEURSHIP ---
+    const BUSINESS_MGMT = [
+      { title: 'نموذج العمل التجاري (BMC)', icon: 'layout-grid', summary: 'مخطط من 9 مربعات يوضح كيف تخلق الشركة القيمة وتقدّمها وتحقق الإيراد.', explanation: 'يشمل شرائح العملاء، القيمة المقترحة، القنوات، العلاقات، مصادر الإيراد، الموارد والأنشطة والشراكات الرئيسية، وهيكل التكاليف.' },
+      { title: 'سلاسل الإمداد والعمليات', icon: 'truck', summary: 'إدارة رحلة المنتج من المورد والمواد الخام حتى وصوله للعميل النهائي.', explanation: 'تحسين إدارة المخزون والموردين يخفض التكاليف ويمنع نفاد البضاعة أو تجميد السيولة.' },
+      { title: 'استراتيجيات التسعير والهوامش', icon: 'tag', summary: 'تحديد السعر بناءً على التكلفة، القيمة للعميل، وأسعار المنافسين.', explanation: 'الفرق بين هامش الربح الإجمالي والصافي يحدد قدرة المشروع على تغطية مصروفاته التشغيلية والنمو.' },
+      { title: 'التسويق الرقمي واقتصاديات العميل', icon: 'megaphone', summary: 'قياس تكلفة اكتساب العميل (CAC) مقابل القيمة الدائمة له (LTV).', explanation: 'كي ينجح المشروع على المدى الطويل، يجب أن تكون القيمة التي يولدها العميل (LTV) أكبر بمراحل من تكلفة جذبه (CAC).' },
+      { title: 'الامتياز التجاري (Franchising)', icon: 'store', summary: 'منح حق استخدام علامة تجارية ونظام تشغيل مجرّب مقابل رسوم ونسبة.', explanation: 'يقلل مخاطر التأسيس من الصفر لرواد الأعمال ويسرّع توسع العلامات الناجحة جغرافياً.' },
+      { title: 'الشراكة بين القطاعين العام والخاص (PPP)', icon: 'handshake', summary: 'تنفيذ وتمويل مشاريع البنية التحتية والخدمات الكبرى بالتعاون مع القطاع الخاص.', explanation: 'تخفف العبء عن الموازنة العامة وتستفيد من كفاءة الإدارة والتمويل الخاص (مثل BOT).' },
+      { title: 'إدارة التغيير والموارد البشرية', icon: 'users', summary: 'توظيف الكفاءات وتحديد مؤشرات الأداء (KPIs) وبناء ثقافة مؤسسية منتجة.', explanation: 'الميزة التنافسية المستدامة لأي عمل تبدأ من فريق منظم ومحفز يمتلك أدواراً واضحة.' }
+    ];
+
+    const ACCOUNTING_TOPICS = [
+      { title: 'الميزانية العمومية (المركز المالي)', icon: 'scale', summary: 'الأصول = الالتزامات + حقوق الملكية (في لحظة زمنية محددة).', explanation: 'تكشف ما تملكه الشركة (نقد، مخزون، معدات، عقارات) وكيف موّلته (ديون أم أموال المساهمين).' },
+      { title: 'قائمة الدخل (الأرباح والخسائر)', icon: 'file-text', summary: 'الإيرادات ناقص التكاليف والمصروفات = صافي الربح أو الخسارة خلال فترة.', explanation: 'تُظهر المبيعات، تكلفة البضاعة المباعة، مجمل الربح، الربح التشغيلي (EBIT)، وصافي الربح بعد الضرائب.' },
+      { title: 'قائمة التدفقات النقدية', icon: 'activity', summary: 'تتبع حركة النقد الفعلي الداخل والخارج (تشغيلي، استثماري، تمويلي).', explanation: 'قد تكون الشركة رابحة دفترياً لكنها تفلس بسبب نفاد السيولة النقدية؛ هذه القائمة تكشف الحقيقة النقدية.' },
+      { title: 'رأس المال العامل', icon: 'refresh-cw', summary: 'الأصول المتداولة ناقص الالتزامات المتداولة.', explanation: 'يقيس قدرة الشركة على تمويل عملياتها اليومية وسداد التزاماتها قصيرة الأجل خلال سنة.' },
+      { title: 'الإهلاك والاستهلاك', icon: 'trending-down', summary: 'توزيع تكلفة الأصل الثابت أو غير الملموس على عمره الإنتاجي.', explanation: 'مصروف غير نقدي يعكس تناقص قيمة الآلات والسيارات والمباني أو البرامج بمرور الوقت.' },
+      { title: 'الربح المحاسبي مقابل النقدي', icon: 'arrow-left-right', summary: 'الربح المحاسبي يشمل المبيعات الآجلة؛ النقدي يشمل ما قُبض فعلاً فقط.', explanation: 'ارتفاع الذمم المدينة (مبيعات لم تُحصّل بعد) يُبقي قائمة الدخل مرتفعة بينما يضعف السيولة في الصندوق.' },
+      { title: 'نسب السيولة والمديونية', icon: 'shield', summary: 'نسبة التداول، النسبة السريعة، ونسبة الدين إلى حقوق الملكية.', explanation: 'يستخدمها الممولون والمستثمرون لقياس أمان الشركة وقدرتها على الوفاء بالالتزامات.' },
+      { title: 'نسب الربحية والكفاءة', icon: 'award', summary: 'هامش الربح الصافي، ROA، ROE، ومعدل دوران المخزون.', explanation: 'تكشف مدى نجاح الإدارة في تحويل المبيعات والأصول إلى أرباح مستدامة.' }
+    ];
+
+    const INVESTMENT_TOPICS = [
+      { title: 'القيمة الزمنية للنقود (TVM)', icon: 'clock', summary: 'الدينار اليوم أثمن من الدينار غداً بسبب فرصة الاستثمار والتضخم.', explanation: 'أساس حساب القيمة الحالية (PV) والمستقبلية (FV) وخصم التدفقات النقدية في دراسات الجدوى.' },
+      { title: 'تقييم الشركات والمشاريع', icon: 'target', summary: 'تقدير القيمة العادلة عبر التدفقات النقدية المخصومة (DCF) أو المضاعفات.', explanation: 'يساعد في تحديد السعر المنطقي عند شراء شركة أو دخول شريك جديد أو طرح أسهم.' },
+      { title: 'رأس المال الجريء (VC)', icon: 'rocket', summary: 'تمويل الشركات الناشئة ذات النمو السريع مقابل حصص ملكية.', explanation: 'يتقبل مخاطر مرتفعة في مراحل التأسيس الأولى بحثاً عن عوائد مضاعفة عند التخارج.' },
+      { title: 'الاستثمار الملائكي وحاضنات الأعمال', icon: 'sparkles', summary: 'دعم فردي مالي وإرشادي للمشاريع الجديدة في مراحلها المبكرة.', explanation: 'يوفر إلى جانب المال شبكة علاقات وخبرة إدارية وتقنية تسرّع الوصول للسوق.' },
+      { title: 'الاندماج والاستحواذ (M&A)', icon: 'git-merge', summary: 'اتحاد شركتين أو شراء إحداهما للأخرى لتحقيق التكامل وتقليل التكاليف.', explanation: 'يهدف لتوسيع الحصة السوقية أو الدخول إلى أسواق ومنتجات جديدة بسرعة.' },
+      { title: 'التنويع وتوزيع الأصول', icon: 'pie-chart', summary: 'توزيع الثروة بين النقد، العقار، الأسهم، الصكوك، والمشاريع الخاصة.', explanation: 'الموازنة بين الأصول الآمنة والنموّية تقلل التذبذب وتحمي رأس المال.' },
+      { title: 'التكنولوجيا المالية (FinTech)', icon: 'smartphone', summary: 'المدفوعات الرقمية، التمويل الجماعي، الإقراض الذكي، والمحافظ الإلكترونية.', explanation: 'تعيد تشكيل القطاع المالي عبر خفض التكاليف وتسريع الخدمات وتعزيز الشمول المالي.' }
+    ];
+
+    // --- NEW PILLAR: FEASIBILITY STUDIES ---
+    const FEASIBILITY_STAGES = [
+      { num: '1', title: 'الدراسة التمهيدية (الفكرة)', icon: 'lightbulb', desc: 'تقييم أولي سريع لمدى منطقية الفكرة وتوافر الحد الأدنى من المقومات قبل إنفاق تكاليف دراسة كاملة.' },
+      { num: '2', title: 'الدراسة السوقية والتسويقية', icon: 'users', desc: 'تحليل حجم السوق، الفئة المستهدفة، المنافسين، الفجوة السوقية، وتقدير الطلب المتوقع وخطة التسعير.' },
+      { num: '3', title: 'الدراسة الفنية والهندسية', icon: 'wrench', desc: 'اختيار الموقع، المساحة، المعدات والآلات، التكنولوجيا، خطة الإنتاج، الموارد البشرية، وسلاسل التوريد.' },
+      { num: '4', title: 'الدراسة القانونية والتنظيمية', icon: 'file-text', desc: 'الشكل القانوني للشركة، التراخيص والموافقات، الضرائب، العقود، وحقوق الملكية الفكرية.' },
+      { num: '5', title: 'الدراسة المالية والاقتصادية', icon: 'calculator', desc: 'التكاليف الرأسمالية والتشغيلية، الإيرادات، التدفقات النقدية، نقطة التعادل، Payback، ROI، وNPV.' },
+      { num: '6', title: 'الدراسة البيئية والاجتماعية', icon: 'leaf', desc: 'قياس أثر المشروع على البيئة والمجتمع المحلي وفرص العمل ومدى التوافق مع معايير الاستدامة.' },
+      { num: '7', title: 'تحليل SWOT و PESTLE', icon: 'grid', desc: 'تحليل نقاط القوة والضعف والفرص والتهديدات، والعوامل السياسية والاقتصادية والاجتماعية والتقنية.' },
+      { num: '8', title: 'تحليل المخاطر والحساسية', icon: 'shield-alert', desc: 'اختبار صمود الأرباح عند انخفاض المبيعات 20% أو ارتفاع التكاليف 20%، ووضع خطة طوارئ.' }
+    ];
+
+    const FEASIBILITY_TEMPLATES = [
+      {
+        id: 'coffee',
+        name: 'نموذج مقهى مختص صغير',
+        tag: 'نموذج تعليمي تقديري',
+        desc: 'دراسة تقديرية لمقهى يقدم مشروبات مختصة وحلويات خفيفة في موقع حيوي.',
+        capex: 45000, workingCap: 10000,
+        annualRev: 110000, varCost: 42000, fixedCost: 34000,
+        taxRate: 15, discountRate: 12,
+        risks: 'ارتفاع إيجار الموقع، شدة المنافسة، وتقلب أسعار البن.',
+        highlights: 'يعتمد النجاح على جودة الموقع وتقليل الهدر ورفع معدل تكرار زيارة العملاء.'
+      },
+      {
+        id: 'ecommerce',
+        name: 'نموذج متجر إلكتروني وتوصيل',
+        tag: 'نموذج تعليمي تقديري',
+        desc: 'منصة بيع إلكترونية لمنتجات استهلاكية مع مخزون محدود وشراكة مع شركات توصيل.',
+        capex: 12000, workingCap: 18000,
+        annualRev: 140000, varCost: 85000, fixedCost: 26000,
+        taxRate: 15, discountRate: 12,
+        risks: 'ارتفاع تكلفة الإعلانات، نسب الإرجاع، ومنافسة الأسعار.',
+        highlights: 'يمتاز بتكاليف تأسيس منخفضة نسبياً مقارنة بالمتاجر الفعلية ومرونة في التوسع.'
+      },
+      {
+        id: 'foodlab',
+        name: 'نموذج معمل إنتاج غذائي صغير',
+        tag: 'نموذج تعليمي تقديري',
+        desc: 'ورشة إنتاج وتغليف منتجات غذائية محلية لتزويد المحلات والمطاعم والأسواق.',
+        capex: 85000, workingCap: 25000,
+        annualRev: 210000, varCost: 112000, fixedCost: 48000,
+        taxRate: 15, discountRate: 12,
+        risks: 'الالتزام بالمعايير الصحية، صلاحية المواد الأولية، وتأخر تحصيل الديون.',
+        highlights: 'يتطلب عقود توريد مستقرة وضبط جودة مستمر وإدارة دقيقة لرأس المال العامل.'
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      { q: 'ما المطلوب لفتح حساب؟', a: 'عادة هوية سارية وإثبات سكن ومصدر دخل، وتختلف المتطلبات بين المصارف.' },
+      { q: 'ماذا لو تأخرت عن القسط؟', a: 'تواصل مع المصرف مبكراً لطلب إعادة الجدولة، واقرأ شرط التأخير في العقد.' },
+      { q: 'هل أستطيع السداد المبكر؟', a: 'غالباً نعم. اسأل عن الرسوم وعن خصم الفائدة أو الربح المتبقي.' },
+      { q: 'هل أرباح الوديعة الإسلامية مضمونة؟', a: 'الودائع الاستثمارية القائمة على المضاربة لا يُضمن ربحها.' },
+      { q: 'كيف أحمي نفسي من الاحتيال؟', a: 'لا تشارك رمز التحقق أو الرقم السري مع أي شخص، حتى لو قال إنه من المصرف.' },
+      { q: 'ما شروط التمويل والضمانات؟', a: 'دخل يكفي للقسط، وقد يطلب كفيل أو رهن.' },
+      { q: 'كم تكلفة التمويل؟', a: 'اطلب المجموع الكلي شاملاً الرسوم قبل التوقيع.' },
+      { q: 'كيف تحسب أرباح الودائع؟', a: 'التقليدية بفائدة، والإسلامية الاستثمارية بحصة من الربح الفعلي.' },
+      { q: 'البطاقات والتحويلات', a: 'اسأل عن العمولات وسعر الصرف وحدود السحب.' },
+      { q: 'الخدمات الرقمية', a: 'فعّل التحقق الثنائي ولا تدخل من شبكة غير موثوقة.' },
+      { q: 'كيف أقدم شكوى؟', a: 'قدمها للمصرف مكتوبة واحتفظ برقمها، ثم للبنك المركزي إن لم تُحل.' }
+    ];
+
+    const SHORT_LESSONS = [
+      { num: '1', title: 'ميزانيتك الشخصية', text: 'سجّل دخلك ومصاريفك، وحدد مبلغ الادخار أول الشهر.', tip: 'اعتبر الادخار التزاماً ثابتاً قبل بدء الإنفاق المتغير.' },
+      { num: '2', title: 'قبل أن تقترض', text: 'احسب القسط والكلفة الكلية، وتأكد أن دخلك يتحمل القسط.', tip: 'قارن دائماً بين عرضين شاملين للرسوم.' },
+      { num: '3', title: 'البيع والقرض', text: 'في المرابحة تشتري سلعة بثمن مؤجل، وفي القرض تأخذ نقداً وترده بفائدة.', tip: 'فهم العقد يحميك من المفاجآت والرسوم غير المتوقعة.' },
+      { num: '4', title: 'احمِ مالك', text: 'لا تشارك الرمز السري، وتحقق من الروابط.', tip: 'لا يوجد موظف مصرف حقيقي يطلب رمز التحقق OTP.' }
+    ];
+
+    const AWARENESS_TOPICS = [
+      { title: 'التوعية بالادخار', icon: 'piggy-bank', text: 'ادخر جزءاً ثابتاً من دخلك أولاً، وكوّن مبلغاً للطوارئ.' },
+      { title: 'الثقافة الائتمانية', icon: 'badge-check', text: 'لا تقترض فوق قدرتك على السداد، فالالتزام بالأقساط يحفظ سجلك الائتماني.' },
+      { title: 'الشمول المالي', icon: 'globe', text: 'وصول الناس إلى خدمات مالية ميسرة وآمنة، مثل الحساب والدفع الإلكتروني.' },
+      { title: 'مكافحة الاحتيال الإلكتروني', icon: 'shield-alert', text: 'لا تشارك رمز التحقق، ولا تفتح روابط مجهولة، وأبلغ مصرفك فوراً عند الشك.' },
+      { title: 'حقوق العملاء', icon: 'scale', text: 'اطلب نسخة من العقد وبياناً بالرسوم، ومن حقك تقديم شكوى.' },
+      { title: 'أساسيات التعامل المصرفي', icon: 'file-check', text: 'اقرأ الشروط، وراجع كشف حسابك، وحدّث بياناتك.' }
+    ];
+
+    const REGULATORY_DOCS = [
+      { id: 'ev_cbi', title: 'تعليمات البنك المركزي العراقي', text: 'راجع النص الرسمي الساري على موقع البنك المركزي.', publisher: 'البنك المركزي العراقي', document: 'التعليمات والضوابط الرسمية السارية', publishedDate: 'غير محدد بعد', verifiedDate: '2027-01-01', status: 'قيد المراجعة', conflict: 'لا يوجد تعارض', conflictNote: '', url: 'https://www.cbi.iq/' },
+      { id: 'ev_prot', title: 'حماية العملاء', text: 'ارجع إلى السياسات المنشورة رسمياً.', publisher: 'البنك المركزي العراقي', document: 'سياسات وضوابط حماية مستهلكي الخدمات المالية', publishedDate: 'غير محدد بعد', verifiedDate: '2027-01-01', status: 'قيد المراجعة', conflict: 'لا يوجد تعارض', conflictNote: '', url: 'https://www.cbi.iq/' },
+      { id: 'ev_aml', title: 'مكافحة غسل الأموال', text: 'يتحقق المصرف من هوية العميل ومصدر الأموال.', publisher: 'البنك المركزي العراقي / مكتب مكافحة غسل الأموال', document: 'ضوابط العناية الواجبة (KYC / AML)', publishedDate: 'غير محدد بعد', verifiedDate: '2027-01-01', status: 'قيد المراجعة', conflict: 'لا يوجد تعارض', conflictNote: '', url: 'https://www.cbi.iq/' },
+      { id: 'ev_srv', title: 'ضوابط الخدمات المصرفية', text: 'تختلف حسب الخدمة، واعتمد أحدث نسخة منشورة.', publisher: 'البنك المركزي العراقي / المصارف المعنية', document: 'جداول الرسوم والعمولات وشروط الخدمة', publishedDate: 'غير محدد بعد', verifiedDate: 'غير متحقق بعد', status: 'قديمة', conflict: 'لا يوجد تعارض', conflictNote: '', url: 'https://www.cbi.iq/' },
+      { id: 'ev_basel', title: 'معايير السيولة وكفاية رأس المال (بازل 3)', text: 'الحد الأدنى لكفاية رأس المال 8% مع هامش تحوط 2.5%، وLCR/NSFR بنسبة 100%.', publisher: 'بنك التسويات الدولية (BIS)', document: 'إطار بازل 3 الدولي للرقابة المصرفية', publishedDate: 'غير محدد بعد', verifiedDate: '2027-01-01', status: 'محدّثة', conflict: 'لا يوجد تعارض', conflictNote: '', url: 'https://www.bis.org/' },
+      { id: 'ev_aaoifi', title: 'المعايير الشرعية والمحاسبية الإسلامية', text: 'تُعتمد للعقود الشرعية (المرابحة، المضاربة، المشاركة، الإجارة...).', publisher: 'AAOIFI', document: 'المعايير الشرعية والمحاسبية الصادرة عن الهيئة', publishedDate: 'غير محدد بعد', verifiedDate: '2027-01-01', status: 'محدّثة', conflict: 'لا يوجد تعارض', conflictNote: '', url: 'https://aaoifi.com/' }
+    ];
+
+    const OFFICIAL_LINKS = [
+      { name: 'البنك المركزي العراقي', url: 'https://www.cbi.iq/', desc: 'السلطة النقدية والرقابية على القطاع المصرفي في العراق.' },
+      { name: 'صندوق النقد الدولي', url: 'https://www.imf.org/ar/home', desc: 'التقارير الاقتصادية والبيانات النقدية العالمية.' },
+      { name: 'البنك الدولي', url: 'https://www.albankaldawli.org/ext/ar/home', desc: 'مؤشرات التنمية العالمية وتمويل المشاريع التنموية.' },
+      { name: 'بنك التسويات الدولية (بازل)', url: 'https://www.bis.org/', desc: 'معايير بازل الدولية للرقابة المصرفية والاستقرار المالي.' },
+      { name: 'AAOIFI', url: 'https://aaoifi.com/', desc: 'هيئة المحاسبة والمراجعة للمؤسسات المالية الإسلامية.' },
+      { name: 'مجلس الخدمات المالية الإسلامية IFSB', url: 'https://www.ifsb.org/ar/', desc: 'المعايير الرقابية والاحترازية للصناعة المالية الإسلامية.' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: 'ما أثر التضخم على القوة الشرائية؟', options: ['يضعف القوة الشرائية', 'يزيد القوة الشرائية', 'لا يؤثر عليها', 'يثبّت الأسعار'], correct: 0, explain: 'التضخم هو ارتفاع عام ومستمر في الأسعار، مما يضعف القوة الشرائية للنقود.' },
+      { q: 'من الجهة التي تدير السياسة النقدية؟', options: ['البنك المركزي', 'الشركات التجارية', 'غرفة التجارة', 'الوزارات الخدمية'], correct: 0, explain: 'السياسة النقدية يديرها البنك المركزي بالفائدة والسيولة، والمالية تديرها الحكومة بالإنفاق والضرائب.' },
+      { q: 'ما معادلة الميزانية العمومية الأساسية؟', options: ['الأصول = الالتزامات + حقوق الملكية', 'الأصول = الإيرادات - المصروفات', 'الربح = الأصول + الديون', 'النقد = الديون فقط'], correct: 0, explain: 'تعكس الميزانية العمومية ما تملكه المنشأة (الأصول) ومصادر تمويله (التزامات وحقوق ملكية).' },
+      { q: 'ماذا تعني نقطة التعادل (Break-Even) في دراسة الجدوى؟', options: ['المستوى الذي تتساوى فيه الإيرادات مع التكاليف (ربح صفر)', 'أعلى ربح ممكن', 'قيمة الضرائب', 'مدة القرض'], correct: 0, explain: 'عند نقطة التعادل لا يحقق المشروع ربحاً ولا خسارة؛ وما بعدها يبدأ تحقيق الأرباح.' },
+      { q: 'ماذا يقيس مؤشر صافي القيمة الحالية (NPV)؟', options: ['الفرق بين القيمة الحالية للتدفقات الداخلة وتكلفة الاستثمار', 'عدد الموظفين', 'نسبة الضريبة', 'حجم المخزون'], correct: 0, explain: 'إذا كان NPV موجباً فالمشروع يولد قيمة مضافة فوق معدل الخصم المطلوب.' },
+      { q: 'أي شرط يُعد أساسياً في عقد المرابحة؟', options: ['تملّك المصرف للسلعة وقبضها قبل البيع', 'إقراض نقد بفائدة', 'ترك الربح مجهولاً', 'إخفاء التكلفة'], correct: 0, explain: 'يجب تملك المصرف للسلعة وقبضها فعلاً قبل بيعها للعميل.' },
+      { q: 'في المضاربة، ربح 200 بنسبة 60/40 (صاحب المال/العامل)، كم حصة صاحب المال؟', options: ['120', '80', '100', '140'], correct: 0, explain: '60% من 200 = 120 لصاحب المال، و40% = 80 للعامل.' },
+      { q: 'كيف تُوزَّع الخسارة في عقد المشاركة؟', options: ['بقدر الحصص في رأس المال', 'بالتساوي دائماً', 'على العميل فقط', 'على المصرف فقط'], correct: 0, explain: 'الخسارة في المشاركة تكون بقدر حصة كل شريك في رأس المال.' },
+      { q: 'ما الحد الأدنى لنسبة تغطية السيولة (LCR) والتمويل المستقر (NSFR)؟', options: ['100% لكل منهما', '8% لكل منهما', '50% لكل منهما', '10.5%'], correct: 0, explain: 'LCR تغطي ضغط 30 يوماً وNSFR لسنة، والحد الأدنى لكل منهما 100%.' },
+      { q: 'ما الحد الأدنى لكفاية رأس المال وفق بازل 3 مع هامش التحوط؟', options: ['8% + 2.5% (10.5%)', '5% فقط', '20%', '100%'], correct: 0, explain: 'الحد الأدنى 8% من الأصول المرجحة بالمخاطر يضاف إليه هامش تحوط 2.5%.' },
+      { q: 'على كم غراماً من الذهب عيار 24 يُحسب نصاب الزكاة؟', options: ['85 غراماً', '50 غراماً', '100 غرام', '120 غراماً'], correct: 0, explain: 'النصاب محسوب على 85 غراماً من الذهب عيار 24.' },
+      { q: 'في اقتصاديات الأعمال، ما المقصود بـ CAC؟', options: ['تكلفة اكتساب العميل', 'رأس المال الثابت', 'معدل التضخم', 'قيمة الضريبة'], correct: 0, explain: 'CAC تقيس تكلفة التسويق والمبيعات اللازمة لكسب عميل واحد جديد.' },
+      { q: 'ما الفرق بين AAOIFI و IFSB؟', options: ['الأولى معايير شرعية ومحاسبية، والثاني رقابية واحترازية', 'كلتاهما تصدر عملات', 'الأولى شركة تأمين', 'لا فرق'], correct: 0, explain: 'AAOIFI للمعايير الشرعية والمحاسبية، وIFSB للمعايير الرقابية والاحترازية.' },
+      { q: 'أي قائمة مالية تكشف حركة النقد الفعلي الداخل والخارج؟', options: ['قائمة التدفقات النقدية', 'قائمة الموظفين', 'نموذج العمل', 'تحليل SWOT'], correct: 0, explain: 'قائمة التدفقات النقدية تفصل التدفقات التشغيلية والاستثمارية والتمويلية.' },
+      { q: 'ما التصرف الصحيح لحماية حسابك من الاحتيال الإلكتروني؟', options: ['عدم مشاركة رمز التحقق مع أي شخص', 'إرساله للمتصل', 'فتح الروابط المجهولة', 'مشاركة الرقم السري'], correct: 0, explain: 'لا تشارك رمز التحقق أو الرقم السري مع أي شخص حتى لو ادعى أنه من المصرف.' }
+    ];
+
+    function buildGlossary() {
+      const items = [];
+      GENERAL_ECONOMY.forEach(x => items.push({ term: x.title, category: 'الاقتصاد العام', def: x.summary, target: 'general-economy' }));
+      ISLAMIC_ECONOMY.forEach(x => items.push({ term: x.title, category: 'الاقتصاد الإسلامي', def: x.summary, target: 'islamic-economy' }));
+      ECONOMIC_SYSTEMS.forEach(x => items.push({ term: x.name, category: 'الأنظمة الاقتصادية', def: `${x.ownership} ${x.pricing}`, target: 'comparison' }));
+      SYSTEM_COMPARISON.forEach(x => items.push({ term: x.aspect, category: 'مقارنة النظامين', def: `التقليدي: ${x.conventional} الإسلامي: ${x.islamic}`, target: 'comparison' }));
+      ISLAMIC_CONTRACTS.forEach(x => items.push({ term: x.title, category: 'المصارف الإسلامية', def: `${x.definition}. مثال: ${x.example}.`, target: 'islamic-banks' }));
+      CONVENTIONAL_AND_MARKETS.forEach(x => items.push({ term: x.title, category: 'المصارف والأسواق', def: x.summary, target: 'conventional-banks' }));
+      BANK_MANAGEMENT.forEach(x => items.push({ term: x.title, category: 'إدارة الأموال والحوكمة', def: x.summary, target: 'bank-management' }));
+      BUSINESS_MGMT.forEach(x => items.push({ term: x.title, category: 'إدارة الأعمال', def: x.summary, target: 'business-mgmt' }));
+      ACCOUNTING_TOPICS.forEach(x => items.push({ term: x.title, category: 'المحاسبة والتحليل', def: x.summary, target: 'accounting' }));
+      INVESTMENT_TOPICS.forEach(x => items.push({ term: x.title, category: 'التمويل والاستثمار', def: x.summary, target: 'investment' }));
+      FEASIBILITY_STAGES.forEach(x => items.push({ term: x.title, category: 'دراسات الجدوى', def: x.desc, target: 'feasibility-guide' }));
+      FAQ_ITEMS.forEach(x => items.push({ term: x.q, category: 'أسئلة العملاء', def: x.a, target: 'faq-sources' }));
+      REGULATORY_DOCS.forEach(x => items.push({ term: x.title, category: 'مصادر رسمية', def: x.text, target: 'faq-sources' }));
+      return items;
+    }
+    const GLOSSARY_ITEMS = buildGlossary();
+
+    // =========================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================
+    const state = {
+      currentSection: 'home',
+      contractFilter: 'الكل',
+      marketFilter: 'الكل',
+      glossaryFilter: 'الكل',
+      glossaryQuery: '',
+      faqQuery: '',
+      quizIndex: 0,
+      quizAnswers: {},
+      quizFinished: false,
+      feasibility: {
+        name: 'مشروع تجاري جديد',
+        capex: 45000,
+        workingCap: 10000,
+        annualRev: 110000,
+        varCost: 42000,
+        fixedCost: 34000,
+        taxRate: 15,
+        discountRate: 12
+      },
+      chatMessages: [
+        { role: 'bot', text: 'أهلاً بك في المساعد الذكي لموسوعة «اقتصادنا»! اسألني عن التضخم، الرأسمالية، المرابحة، نموذج العمل BMC، الميزانية العمومية، دراسة الجدوى، نقطة التعادل، NPV، بازل 3، أو أي مصطلح في المنصة.' }
+      ],
+      evidenceFilter: 'الكل',
+      evidence: loadEvidence(),
+      news: loadNews()
+    };
+
+    let loanChartInstance = null;
+    let interestChartInstance = null;
+    let feasChartInstance = null;
+
+    function loadNews() {
+      try { const raw = localStorage.getItem('eqtisaduna_news'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return [];
+    }
+    function saveNews() {
+      try { localStorage.setItem('eqtisaduna_news', JSON.stringify(state.news)); } catch (e) {}
+    }
+    function loadEvidence() {
+      try { const raw = localStorage.getItem('eqtisaduna_evidence'); if (raw) return JSON.parse(raw); } catch (e) {}
+      return REGULATORY_DOCS.map(d => ({ ...d }));
+    }
+    function saveEvidence() {
+      try { localStorage.setItem('eqtisaduna_evidence', JSON.stringify(state.evidence)); } catch (e) {}
+    }
+
+    function getSectionMeta(sectionId) {
+      if (sectionId === 'home') return { pillar: null, section: { id: 'home', title: 'الصفحة الرئيسية', icon: 'home' } };
+      for (const p of PILLARS) {
+        const s = p.sections.find(sec => sec.id === sectionId);
+        if (s) return { pillar: p, section: s };
+      }
+      return { pillar: null, section: { id: 'home', title: 'الصفحة الرئيسية', icon: 'home' } };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function formatNumber(num, decimals = 2) {
+      if (!Number.isFinite(num)) return '0';
+      return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+    }
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-800 text-white' : 'bg-brand-700 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-semibold pointer-events-auto fade-in`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3000);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('eqtisaduna_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      if (state.currentSection === 'calculators') { calcMurabahaLoan(); calcInterest(); }
+      if (state.currentSection === 'feasibility-builder') { calcFeasibility(); }
+    }
+    function initTheme() {
+      try { if (localStorage.getItem('eqtisaduna_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function closeMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); }
+
+    function renderNavigation() {
+      document.getElementById('desktop-nav-pillars').innerHTML = PILLARS.map(pillar => `
+        <div class="nav-dropdown relative">
+          <button type="button" data-pillar="${pillar.id}" class="pillar-btn px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-700 dark:hover:text-brand-300 transition flex items-center gap-1 whitespace-nowrap">
+            <span>${pillar.shortTitle}</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i>
+          </button>
+          <div class="nav-dropdown-menu absolute right-0 top-full pt-2 w-72 z-50">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-2 space-y-1">
+              <div class="px-3 py-1.5 text-[11px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800 mb-1">${pillar.title}</div>
+              ${pillar.sections.map(sec => `
+                <button type="button" onclick="navigateTo('${sec.id}')" class="w-full text-right flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 dark:hover:bg-slate-800 transition group">
+                  <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/40 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="${sec.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-800 dark:group-hover:text-brand-200">${sec.title}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">${sec.desc}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('mobile-nav-pillars').innerHTML = PILLARS.map(pillar => `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="px-3 py-2 bg-slate-50 dark:bg-slate-800/70 text-xs font-extrabold text-slate-600 dark:text-slate-300 flex items-center gap-2">
+            <i data-lucide="${pillar.icon}" class="w-4 h-4 text-brand-600"></i>${pillar.title}
+          </div>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${pillar.sections.map(sec => `
+              <button type="button" onclick="navigateTo('${sec.id}'); closeMobileMenu();" class="w-full text-right flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800">
+                <span class="flex items-center gap-2.5"><i data-lucide="${sec.icon}" class="w-4 h-4 text-slate-400"></i>${sec.title}</span>
+                <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400"></i>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('footer-pillars').innerHTML = PILLARS.map(pillar => `
+        <div>
+          <h4 class="text-white font-bold text-xs mb-3">${pillar.shortTitle}</h4>
+          <ul class="space-y-2">
+            ${pillar.sections.map(sec => `<li><button type="button" onclick="navigateTo('${sec.id}')" class="text-xs text-slate-400 hover:text-brand-300 transition text-right">${sec.title}</button></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function updateActiveNav() {
+      const { pillar } = getSectionMeta(state.currentSection);
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.nav === state.currentSection;
+        btn.classList.toggle('bg-brand-50', active);
+        btn.classList.toggle('text-brand-800', active);
+        btn.classList.toggle('dark:bg-brand-900/40', active);
+        btn.classList.toggle('dark:text-brand-200', active);
+      });
+      document.querySelectorAll('.pillar-btn').forEach(btn => {
+        const active = pillar && btn.dataset.pillar === pillar.id;
+        btn.classList.toggle('bg-brand-50', active);
+        btn.classList.toggle('text-brand-800', active);
+        btn.classList.toggle('dark:bg-brand-900/40', active);
+        btn.classList.toggle('dark:text-brand-200', active);
+      });
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        const active = btn.dataset.bnav === state.currentSection;
+        btn.classList.toggle('text-brand-700', active);
+        btn.classList.toggle('dark:text-brand-300', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+      });
+    }
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+    function openInstallModal() {
+      document.getElementById('install-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeInstallModal() {
+      document.getElementById('install-modal').classList.add('hidden');
+    }
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('pwa-install-btn')?.classList.add('hidden');
+      closeInstallModal();
+    }
+
+    function navigateTo(sectionId) {
+      state.currentSection = sectionId;
+      renderSection();
+      updateActiveNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { history.replaceState(null, '', '#' + sectionId); } catch (e) {}
+    }
+
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      const input = document.getElementById('global-search-input');
+      input.value = '';
+      handleGlobalSearch('');
+      setTimeout(() => input.focus(), 50);
+    }
+    function closeSearchModal() { document.getElementById('search-modal').classList.add('hidden'); }
+    function handleGlobalSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      const box = document.getElementById('global-search-results');
+      const matches = !q
+        ? GLOSSARY_ITEMS.slice(0, 10)
+        : GLOSSARY_ITEMS.filter(item => item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)).slice(0, 18);
+      if (!matches.length) {
+        box.innerHTML = `<div class="py-10 text-center text-sm text-slate-500">لم يتم العثور على نتائج مطابقة.</div>`;
+        return;
+      }
+      box.innerHTML = matches.map(m => `
+        <button type="button" onclick="navigateTo('${m.target}'); closeSearchModal();" class="w-full text-right p-3 rounded-xl hover:bg-brand-50 dark:hover:bg-slate-800 transition flex items-start justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(m.term)}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(m.def)}</div>
+          </div>
+          <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(m.category)}</span>
+        </button>
+      `).join('');
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+      if (e.key === 'Escape') closeSearchModal();
+    });
+
+    function renderSectionHeader(sectionId, subtitle) {
+      const { pillar, section } = getSectionMeta(sectionId);
+      if (!pillar) return '';
+      return `
+        <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3 no-print">
+              <button type="button" onclick="navigateTo('home')" class="hover:text-brand-600">الرئيسية</button>
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              <span>${pillar.title}</span>
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              <span class="text-brand-700 dark:text-brand-300 font-bold">${section.title}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
+                <i data-lucide="${section.icon}" class="w-6 h-6"></i>
+              </span>
+              ${section.title}
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-3xl leading-relaxed">${subtitle}</p>
+            <div class="flex items-center gap-2 mt-6 overflow-x-auto pb-1 no-print">
+              ${pillar.sections.map(sec => `
+                <button type="button" onclick="navigateTo('${sec.id}')" class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition ${
+                  sec.id === sectionId ? 'bg-brand-700 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700'
+                }">
+                  <i data-lucide="${sec.icon}" class="w-4 h-4"></i>${sec.title}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrevNext(sectionId) {
+      const flat = PILLARS.flatMap(p => p.sections);
+      const idx = flat.findIndex(s => s.id === sectionId);
+      if (idx === -1) return '';
+      const prev = idx > 0 ? flat[idx - 1] : null;
+      const next = idx < flat.length - 1 ? flat[idx + 1] : null;
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${prev ? `<button type="button" onclick="navigateTo('${prev.id}')" class="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition text-right"><i data-lucide="arrow-right" class="w-5 h-5 text-brand-600 shrink-0"></i><div><div class="text-xs text-slate-400">القسم السابق</div><div class="text-sm font-bold text-slate-800 dark:text-slate-100">${prev.title}</div></div></button>` : '<div></div>'}
+            ${next ? `<button type="button" onclick="navigateTo('${next.id}')" class="flex items-center justify-end gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition text-left"><div><div class="text-xs text-slate-400">القسم التالي</div><div class="text-sm font-bold text-slate-800 dark:text-slate-100">${next.title}</div></div><i data-lucide="arrow-left" class="w-5 h-5 text-brand-600 shrink-0"></i></button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 4. SECTION RENDERERS
+    // =========================================================
+    function renderSection() {
+      const container = document.getElementById('app-content');
+      if (loanChartInstance) { loanChartInstance.destroy(); loanChartInstance = null; }
+      if (interestChartInstance) { interestChartInstance.destroy(); interestChartInstance = null; }
+      if (feasChartInstance) { feasChartInstance.destroy(); feasChartInstance = null; }
+
+      let html = '';
+      switch (state.currentSection) {
+        case 'home': html = renderHome(); break;
+        case 'general-economy': html = renderGeneralEconomy(); break;
+        case 'islamic-economy': html = renderIslamicEconomy(); break;
+        case 'comparison': html = renderComparison(); break;
+        case 'islamic-banks': html = renderIslamicBanks(); break;
+        case 'conventional-banks': html = renderConventionalAndMarkets(); break;
+        case 'bank-management': html = renderBankManagement(); break;
+        case 'business-mgmt': html = renderBusinessMgmt(); break;
+        case 'accounting': html = renderAccounting(); break;
+        case 'investment': html = renderInvestment(); break;
+        case 'feasibility-guide': html = renderFeasibilityGuide(); break;
+        case 'feasibility-builder': html = renderFeasibilityBuilder(); break;
+        case 'feasibility-templates': html = renderFeasibilityTemplates(); break;
+        case 'calculators': html = renderCalculators(); break;
+        case 'learning-hub': html = renderLearningHub(); break;
+        case 'glossary': html = renderGlossary(); break;
+        case 'assistant': html = renderAssistant(); break;
+        case 'faq-sources': html = renderFaqAndSources(); break;
+        case 'admin': html = renderAdmin(); break;
+        default: html = renderHome();
+      }
+      container.innerHTML = `<div class="fade-in">${html}${state.currentSection !== 'home' ? renderPrevNext(state.currentSection) : ''}</div>`;
+      lucide.createIcons();
+
+      if (state.currentSection === 'calculators') { calcMurabahaLoan(); calcZakat(); calcInterest(); compareOffers(); }
+      else if (state.currentSection === 'feasibility-builder') { calcFeasibility(); }
+      else if (state.currentSection === 'accounting') { calcFinancialRatios(); }
+      else if (state.currentSection === 'assistant') { scrollChatToBottom(); }
+    }
+
+    function renderHome() {
+      return `
+        <section class="hero-pattern text-white relative overflow-hidden">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-100 text-xs font-semibold mb-5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                موسوعة اقتصادية شاملة في 6 محاور متوازنة (18 تخصصاً)
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                اقتصادنا
+                <span class="block text-emerald-300 mt-1 text-2xl sm:text-4xl font-extrabold">معرفة مالية ومؤسسية لمستقبل أفضل</span>
+              </h1>
+              <p class="text-slate-200 text-base sm:text-lg leading-relaxed mt-5 max-w-2xl">
+                منصة أوسع من أي تطبيق مصرفي: تجمع الاقتصاد الكلي والإسلامي، الأنظمة العالمية، المصارف وأسواق المال، إدارة الأعمال والمحاسبة والاستثمار، ومنهجية ومولّد دراسات الجدوى التفاعلي مع نماذج مشاريع جاهزة.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 mt-8">
+                <button type="button" onclick="navigateTo('feasibility-builder')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                  <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                  مولّد دراسات الجدوى
+                </button>
+                <button type="button" onclick="navigateTo('business-mgmt')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition flex items-center gap-2">
+                  <i data-lucide="briefcase" class="w-4 h-4"></i>
+                  الأعمال والريادة
+                </button>
+                <button type="button" onclick="navigateTo('calculators')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition flex items-center gap-2">
+                  <i data-lucide="calculator" class="w-4 h-4"></i>
+                  الحاسبات المالية
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-12">
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4"><div class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">6 × 3</div><div class="text-xs text-slate-200 mt-1">18 تخصصاً موزعاً بالتساوي</div></div>
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4"><div class="text-2xl sm:text-3xl font-black text-emerald-300 tabular-nums">${GLOSSARY_ITEMS.length}+</div><div class="text-xs text-slate-200 mt-1">مفهوم وعقد ونظام وسؤال</div></div>
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4"><div class="text-2xl sm:text-3xl font-black text-sky-300 tabular-nums">3</div><div class="text-xs text-slate-200 mt-1">نماذج دراسات جدوى جاهزة</div></div>
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4"><div class="text-2xl sm:text-3xl font-black text-white tabular-nums">6</div><div class="text-xs text-slate-200 mt-1">أدوات وحاسبات تفاعلية</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">هيكل الموسوعة الشامل والمتوازن</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">6 محاور متكاملة تغطي الاقتصاد، المصارف والأسواق، الأعمال والمحاسبة، دراسات الجدوى، الأدوات والتعلم، والخدمات والمصادر.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${PILLARS.map((pillar, idx) => `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="${pillar.icon}" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">المحور ${idx + 1}</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${pillar.title}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${pillar.description}</p>
+                <div class="mt-5 space-y-2 flex-1">
+                  ${pillar.sections.map(sec => `
+                    <button type="button" onclick="navigateTo('${sec.id}')" class="w-full text-right flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-brand-50 dark:hover:bg-brand-900/30 text-slate-800 dark:text-slate-200 hover:text-brand-800 dark:hover:text-brand-200 transition group">
+                      <span class="flex items-center gap-2.5 text-sm font-bold"><i data-lucide="${sec.icon}" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>${sec.title}</span>
+                      <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 group-hover:text-brand-600"></i>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCardGrid(items, accent = 'brand') {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${items.map(item => `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-11 h-11 rounded-xl ${accent === 'amber' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300' : 'bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300'} flex items-center justify-center">
+                  <i data-lucide="${item.icon || 'book-open'}" class="w-5 h-5"></i>
+                </div>
+                ${item.cat ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.cat}</span>` : ''}
+              </div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">${item.title}</h2>
+              <p class="text-sm font-semibold text-brand-700 dark:text-brand-300 mt-2 leading-relaxed">${item.summary}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed flex-1">${item.explanation}</p>
+              ${item.example ? `<div class="mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-xs text-amber-900 dark:text-amber-200 leading-relaxed"><strong>مثال:</strong> ${item.example}</div>` : ''}
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderGeneralEconomy() {
+      return `${renderSectionHeader('general-economy', 'موسوعة الاقتصاد الكلي والجزئي: 12 مفهوماً أساسياً مع شرح موسّع وأمثلة عملية من التضخم وسعر الصرف إلى العرض والطلب والاقتصاد الأخضر.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">${renderCardGrid(GENERAL_ECONOMY)}</section>`;
+    }
+
+    function renderIslamicEconomy() {
+      return `${renderSectionHeader('islamic-economy', '12 محوراً تغطي مقاصد الاقتصاد الإسلامي، المحظورات، القواعد الفقهية المالية، الزكاة والوقف والصكوك، التورق، الحسبة، ومعايير AAOIFI و IFSB.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">${renderCardGrid(ISLAMIC_ECONOMY, 'amber')}</section>`;
+    }
+
+    function renderComparison() {
+      return `${renderSectionHeader('comparison', 'مقارنة شاملة للأنظمة الاقتصادية العالمية (الرأسمالي، الاشتراكي، المختلط، الإسلامي)، ومقارنة المصارف التقليدية والإسلامية.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-5">مقارنة الأنظمة الاقتصادية الكبرى</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${ECONOMIC_SYSTEMS.map(sys => `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 flex items-center justify-center"><i data-lucide="${sys.icon}" class="w-5 h-5"></i></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${sys.name}</h3>
+                  </div>
+                  <dl class="text-xs sm:text-sm space-y-2">
+                    <div><dt class="font-bold text-slate-500">الملكية:</dt><dd class="text-slate-800 dark:text-slate-200">${sys.ownership}</dd></div>
+                    <div><dt class="font-bold text-slate-500">التسعير:</dt><dd class="text-slate-800 dark:text-slate-200">${sys.pricing}</dd></div>
+                    <div><dt class="font-bold text-slate-500">دور الدولة:</dt><dd class="text-slate-800 dark:text-slate-200">${sys.role}</dd></div>
+                    <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200"><strong>نقطة القوة:</strong> ${sys.strength}</div>
+                    <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200"><strong>التحدي الأبرز:</strong> ${sys.challenge}</div>
+                  </dl>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-5">مقارنة المصارف التقليدية والإسلامية</h2>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse min-w-[640px]">
+                  <thead>
+                    <tr class="bg-slate-900 text-white text-sm">
+                      <th class="p-4 font-extrabold">وجه المقارنة</th>
+                      <th class="p-4 font-extrabold bg-slate-800">النظام التقليدي</th>
+                      <th class="p-4 font-extrabold bg-brand-800">النظام الإسلامي</th>
+                      <th class="p-4 font-extrabold">ملاحظة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                    ${SYSTEM_COMPARISON.map(row => `
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <td class="p-4 font-extrabold">${row.aspect}</td>
+                        <td class="p-4 text-slate-700 dark:text-slate-300">${row.conventional}</td>
+                        <td class="p-4 font-semibold text-brand-800 dark:text-brand-300 bg-brand-50/40 dark:bg-brand-950/20">${row.islamic}</td>
+                        <td class="p-4 text-xs text-slate-500">${row.note}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function setContractFilter(tag) { state.contractFilter = tag; renderSection(); }
+    function renderIslamicBanks() {
+      const tags = ['الكل', 'عقود البيوع', 'عقود المشاركة', 'عقود المنافع', 'عقود الخدمات', 'عقود التبرع'];
+      const filtered = state.contractFilter === 'الكل' ? ISLAMIC_CONTRACTS : ISLAMIC_CONTRACTS.filter(c => c.tag === state.contractFilter);
+      return `${renderSectionHeader('islamic-banks', '9 عقود تمويلية واستثمارية في المصارف الإسلامية مع التعريف، الشروط، الخطوات، المثال الرقمي، المخاطر، والشرح التطبيقي.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${tags.map(tag => `<button type="button" onclick="setContractFilter('${tag}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${state.contractFilter === tag ? 'bg-brand-700 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500'}">${tag}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${filtered.map(c => `
+              <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h2 class="text-xl font-extrabold text-brand-900 dark:text-brand-200">${c.title}</h2>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300">${c.tag}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">${c.explanation}</p>
+                <dl class="space-y-2 text-sm flex-1">
+                  <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl"><dt class="text-[11px] font-bold text-slate-400">التعريف</dt><dd class="font-semibold">${c.definition}</dd></div>
+                  <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl"><dt class="text-[11px] font-bold text-slate-400">الشروط</dt><dd class="font-semibold">${c.conditions}</dd></div>
+                  <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl"><dt class="text-[11px] font-bold text-slate-400">الخطوات</dt><dd class="font-semibold">${c.steps}</dd></div>
+                  <div class="bg-brand-50 dark:bg-brand-950/30 border border-brand-200/70 dark:border-brand-900/50 p-2.5 rounded-xl"><dt class="text-[11px] font-bold text-brand-700 dark:text-brand-400">مثال</dt><dd class="font-bold text-brand-900 dark:text-brand-200">${c.example}</dd></div>
+                  <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40 p-2.5 rounded-xl"><dt class="text-[11px] font-bold text-rose-700 dark:text-rose-400">المخاطر</dt><dd class="font-semibold text-rose-900 dark:text-rose-200">${c.risks}</dd></div>
+                </dl>
+              </article>
+            `).join('')}
+          </div>
+        </section>`;
+    }
+
+    function setMarketFilter(cat) { state.marketFilter = cat; renderSection(); }
+    function renderConventionalAndMarkets() {
+      const cats = ['الكل', 'مصارف', 'تجارة خارجية', 'أسواق مال', 'تأمين', 'تمويل شركات'];
+      const filtered = state.marketFilter === 'الكل' ? CONVENTIONAL_AND_MARKETS : CONVENTIONAL_AND_MARKETS.filter(x => x.cat === state.marketFilter);
+      return `${renderSectionHeader('conventional-banks', 'توسّع كامل يشمل منتجات المصارف التقليدية، التجارة الخارجية، الأسهم، السندات، الصناديق، المشتقات، التأمين، والتأجير التمويلي.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${cats.map(cat => `<button type="button" onclick="setMarketFilter('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${state.marketFilter === cat ? 'bg-brand-700 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500'}">${cat}</button>`).join('')}
+          </div>
+          ${renderCardGrid(filtered)}
+        </section>`;
+    }
+
+    function renderBankManagement() {
+      return `${renderSectionHeader('bank-management', 'إدارة الأصول والخصوم، السيولة LCR/NSFR، كفاية رأس المال بازل 3، الحوكمة، التدقيق الداخلي، AML/KYC، ومؤشرات الأداء ROA/ROE.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-gradient-to-br from-brand-800 to-brand-950 text-white rounded-2xl p-5"><div class="text-xs text-emerald-200 font-bold">نسبة تغطية السيولة (LCR)</div><div class="text-3xl font-black mt-1 tabular-nums">≥ 100%</div><div class="text-xs text-slate-200 mt-1">ضغط سيولة لمدة 30 يوماً</div></div>
+            <div class="bg-gradient-to-br from-slate-800 to-slate-950 text-white rounded-2xl p-5"><div class="text-xs text-sky-200 font-bold">صافي التمويل المستقر (NSFR)</div><div class="text-3xl font-black mt-1 tabular-nums">≥ 100%</div><div class="text-xs text-slate-200 mt-1">تمويل مستقر لمدة سنة كاملة</div></div>
+            <div class="bg-gradient-to-br from-amber-700 to-amber-900 text-white rounded-2xl p-5"><div class="text-xs text-amber-100 font-bold">كفاية رأس المال (بازل 3)</div><div class="text-3xl font-black mt-1 tabular-nums">8% + 2.5%</div><div class="text-xs text-amber-100 mt-1">الحد الأدنى + هامش التحوط</div></div>
+          </div>
+          ${renderCardGrid(BANK_MANAGEMENT)}
+        </section>`;
+    }
+
+    // --- NEW: BUSINESS MANAGEMENT ---
+    function renderBusinessMgmt() {
+      return `${renderSectionHeader('business-mgmt', 'مجالات إدارة الأعمال والريادة: نموذج العمل التجاري (BMC)، سلاسل الإمداد، التسعير، اقتصاديات العميل، الامتياز التجاري، وشراكات PPP.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">${renderCardGrid(BUSINESS_MGMT, 'amber')}</section>`;
+    }
+
+    // --- NEW: ACCOUNTING & FINANCIAL RATIOS CALCULATOR ---
+    function renderAccounting() {
+      return `${renderSectionHeader('accounting', 'القوائم المالية الأساسية، رأس المال العامل، الإهلاك، والفرق بين الربح المحاسبي والنقدي، مع حاسبة تفاعلية للنسب المالية.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+          ${renderCardGrid(ACCOUNTING_TOPICS)}
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">حاسبة النسب المالية للمنشأة</h2>
+            <p class="text-xs text-slate-500 mb-6">أدخل أرقام قائمتي المركز المالي والدخل لحساب أهم 4 نسب مالية فوراً.</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+              <div><label class="block text-xs font-bold mb-1">أصول متداولة</label><input id="fr-ca" type="number" value="80000" oninput="calcFinancialRatios()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              <div><label class="block text-xs font-bold mb-1">التزامات متداولة</label><input id="fr-cl" type="number" value="40000" oninput="calcFinancialRatios()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              <div><label class="block text-xs font-bold mb-1">إجمالي الديون</label><input id="fr-debt" type="number" value="60000" oninput="calcFinancialRatios()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              <div><label class="block text-xs font-bold mb-1">حقوق الملكية</label><input id="fr-eq" type="number" value="120000" oninput="calcFinancialRatios()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              <div><label class="block text-xs font-bold mb-1">المبيعات السنوية</label><input id="fr-rev" type="number" value="200000" oninput="calcFinancialRatios()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              <div><label class="block text-xs font-bold mb-1">صافي الربح</label><input id="fr-ni" type="number" value="24000" oninput="calcFinancialRatios()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+            </div>
+            <div id="fr-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+        </section>`;
+    }
+    function calcFinancialRatios() {
+      const ca = parseFloat(document.getElementById('fr-ca')?.value) || 0;
+      const cl = parseFloat(document.getElementById('fr-cl')?.value) || 0;
+      const debt = parseFloat(document.getElementById('fr-debt')?.value) || 0;
+      const eq = parseFloat(document.getElementById('fr-eq')?.value) || 0;
+      const rev = parseFloat(document.getElementById('fr-rev')?.value) || 0;
+      const ni = parseFloat(document.getElementById('fr-ni')?.value) || 0;
+
+      const currentRatio = cl > 0 ? `${formatNumber(ca / cl)}x` : 'غير معرّف';
+      const wc = ca - cl;
+      const dteVal = eq > 0 ? (debt / eq) * 100 : null;
+      const dte = dteVal !== null ? `${formatNumber(dteVal, 1)}%` : 'غير معرّف';
+      const netMargin = rev > 0 ? `${formatNumber((ni / rev) * 100, 1)}%` : 'غير معرّف';
+      const roe = eq > 0 ? `${formatNumber((ni / eq) * 100, 1)}%` : 'غير معرّف';
+
+      const box = document.getElementById('fr-results');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-900 tabular-nums"><div class="text-xs font-bold text-brand-700 dark:text-brand-400">نسبة التداول (السيولة)</div><div class="text-2xl font-black mt-1">${currentRatio}</div><div class="text-[11px] text-slate-500 mt-1">رأس المال العامل: ${formatNumber(wc, 0)}</div></div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 tabular-nums"><div class="text-xs font-bold text-slate-500">الدين إلى حقوق الملكية</div><div class="text-2xl font-black mt-1">${dte}</div><div class="text-[11px] text-slate-500 mt-1">${dteVal === null ? 'أدخل حقوق ملكية أكبر من صفر' : dteVal <= 100 ? 'مستوى رافعة متوازن غالباً' : 'مديونية مرتفعة نسبياً'}</div></div>
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 tabular-nums"><div class="text-xs font-bold text-amber-700 dark:text-amber-400">هامش الربح الصافي</div><div class="text-2xl font-black mt-1">${netMargin}</div><div class="text-[11px] text-slate-500 mt-1">صافي الربح من كل 100 مبيعات</div></div>
+        <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 tabular-nums"><div class="text-xs font-bold text-sky-700 dark:text-sky-400">العائد على حقوق الملكية (ROE)</div><div class="text-2xl font-black mt-1">${roe}</div><div class="text-[11px] text-slate-500 mt-1">كفاءة توليد الربح لأموال الملاك</div></div>
+      `;
+    }
+
+    // --- NEW: INVESTMENT & VALUATION ---
+    function renderInvestment() {
+      return `${renderSectionHeader('investment', 'القيمة الزمنية للنقود، تقييم الشركات DCF، رأس المال الجريء، الاستثمار الملائكي، الاندماج والاستحواذ، وتكنولوجيا المال FinTech.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">${renderCardGrid(INVESTMENT_TOPICS)}</section>`;
+    }
+
+    // --- NEW: FEASIBILITY STUDY GUIDE ---
+    function renderFeasibilityGuide() {
+      return `${renderSectionHeader('feasibility-guide', 'دليل منهجي متكامل لإعداد دراسة جدوى احترافية من 8 مراحل قبل إطلاق أي مشروع تجاري أو صناعي أو خدمي.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${FEASIBILITY_STAGES.map(st => `
+              <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-9 h-9 rounded-xl bg-brand-700 text-white font-black text-sm flex items-center justify-center">${st.num}</span>
+                  <i data-lucide="${st.icon}" class="w-5 h-5 text-amber-500"></i>
+                </div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">${st.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${st.desc}</p>
+              </article>
+            `).join('')}
+          </div>
+          <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-extrabold">هل أنت مستعد لبناء أرقام مشروعك؟</h3>
+              <p class="text-sm text-slate-300 mt-1">استخدم مولّد دراسات الجدوى لحساب نقطة التعادل وفترة الاسترداد وصافي القيمة الحالية (NPV) وتحليل الحساسية.</p>
+            </div>
+            <div class="flex gap-3 shrink-0">
+              <button type="button" onclick="navigateTo('feasibility-builder')" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm hover:bg-amber-400 transition">ابدأ مولّد الجدوى</button>
+              <button type="button" onclick="navigateTo('feasibility-templates')" class="px-5 py-2.5 rounded-xl bg-white/10 text-white font-bold text-sm hover:bg-white/20 transition">النماذج الجاهزة</button>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    // --- NEW: INTERACTIVE FEASIBILITY BUILDER ---
+    function renderFeasibilityBuilder() {
+      const f = state.feasibility;
+      return `${renderSectionHeader('feasibility-builder', 'أدخل بيانات مشروعك التقديرية لحساب إجمالي الاستثمار، نقطة التعادل، فترة الاسترداد، العائد على الاستثمار (ROI)، صافي القيمة الحالية (NPV) لـ 5 سنوات، وتحليل الحساسية.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-bold text-slate-500 self-center ml-1">حمّل نموذجاً سريعاً:</span>
+              ${FEASIBILITY_TEMPLATES.map(t => `
+                <button type="button" onclick="loadTemplate('${t.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">${t.name}</button>
+              `).join('')}
+            </div>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold flex items-center gap-2 hover:opacity-90 transition">
+              <i data-lucide="printer" class="w-4 h-4"></i>طباعة التقرير
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Inputs -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">مدخلات المشروع التقديرية</h2>
+              <div><label class="block text-xs font-bold mb-1">اسم المشروع</label><input id="fb-name" type="text" value="${escapeHtml(f.name)}" oninput="calcFeasibility()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-bold mb-1">رأس المال الثابت (أصول/تجهيز)</label><input id="fb-capex" type="number" min="0" value="${f.capex}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">رأس المال العامل (تشغيل)</label><input id="fb-wc" type="number" min="0" value="${f.workingCap}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              </div>
+              <div><label class="block text-xs font-bold mb-1">الإيرادات السنوية المتوقعة</label><input id="fb-rev" type="number" min="0" value="${f.annualRev}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-bold mb-1">التكاليف المتغيرة السنوية</label><input id="fb-var" type="number" min="0" value="${f.varCost}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">التكاليف الثابتة السنوية</label><input id="fb-fix" type="number" min="0" value="${f.fixedCost}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-bold mb-1">نسبة الضريبة %</label><input id="fb-tax" type="number" min="0" max="60" value="${f.taxRate}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">معدل الخصم % (NPV)</label><input id="fb-disc" type="number" min="0" max="50" value="${f.discountRate}" oninput="calcFeasibility()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              </div>
+              <p class="text-[11px] text-slate-500 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">الأرقام تعليمية وتقديرية لأغراض التخطيط الأولي، ويفترض النموذج استقرار التدفقات لـ 5 سنوات.</p>
+            </div>
+
+            <!-- Results -->
+            <div class="lg:col-span-7 space-y-6">
+              <div id="fb-kpis" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+              <div id="fb-verdict"></div>
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                <h3 class="text-sm font-extrabold mb-4">التدفق النقدي التراكمي على مدى 5 سنوات</h3>
+                <div class="relative h-64 w-full"><canvas id="fb-chart"></canvas></div>
+              </div>
+              <div id="fb-sensitivity" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm"></div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function loadTemplate(id) {
+      const tpl = FEASIBILITY_TEMPLATES.find(t => t.id === id);
+      if (!tpl) return;
+      state.feasibility = {
+        name: tpl.name, capex: tpl.capex, workingCap: tpl.workingCap,
+        annualRev: tpl.annualRev, varCost: tpl.varCost, fixedCost: tpl.fixedCost,
+        taxRate: tpl.taxRate, discountRate: tpl.discountRate
+      };
+      showToast(`تم تحميل ${tpl.name} داخل مولّد الجدوى.`);
+      navigateTo('feasibility-builder');
+    }
+
+    function calcFeasibility() {
+      const name = document.getElementById('fb-name')?.value || 'المشروع';
+      const capex = Math.max(0, parseFloat(document.getElementById('fb-capex')?.value) || 0);
+      const wc = Math.max(0, parseFloat(document.getElementById('fb-wc')?.value) || 0);
+      const rev = Math.max(0, parseFloat(document.getElementById('fb-rev')?.value) || 0);
+      const varC = Math.max(0, parseFloat(document.getElementById('fb-var')?.value) || 0);
+      const fixC = Math.max(0, parseFloat(document.getElementById('fb-fix')?.value) || 0);
+      const taxR = Math.max(0, Math.min(99, parseFloat(document.getElementById('fb-tax')?.value) || 0)) / 100;
+      const discR = Math.max(0, parseFloat(document.getElementById('fb-disc')?.value) || 0) / 100;
+
+      state.feasibility = { name, capex, workingCap: wc, annualRev: rev, varCost: varC, fixedCost: fixC, taxRate: taxR * 100, discountRate: discR * 100 };
+
+      const totalInv = capex + wc;
+      const contribMarginRatio = rev > 0 ? Math.max(0.0001, (rev - varC) / rev) : 0;
+      const breakEvenRev = rev > 0 && (rev - varC) > 0 ? fixC / contribMarginRatio : 0;
+      const ebt = rev - varC - fixC;
+      const netProfit = ebt > 0 ? ebt * (1 - taxR) : ebt;
+      const roi = totalInv > 0 ? (netProfit / totalInv) * 100 : 0;
+      const payback = netProfit > 0 ? totalInv / netProfit : Infinity;
+
+      // 5-year NPV & Cumulative Cash Flow
+      let npv = -totalInv;
+      const years = ['سنة 0'];
+      const cumCF = [-totalInv];
+      let running = -totalInv;
+      for (let y = 1; y <= 5; y++) {
+        npv += netProfit / Math.pow(1 + discR, y);
+        running += netProfit;
+        years.push(`سنة ${y}`);
+        cumCF.push(running);
+      }
+
+      const kpis = document.getElementById('fb-kpis');
+      if (!kpis) return;
+      kpis.innerHTML = `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm tabular-nums"><div class="text-[11px] font-bold text-slate-500">إجمالي الاستثمار</div><div class="text-xl font-black mt-1">${formatNumber(totalInv, 0)}</div></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm tabular-nums"><div class="text-[11px] font-bold text-slate-500">صافي الربح السنوي</div><div class="text-xl font-black mt-1 ${netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatNumber(netProfit, 0)}</div></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm tabular-nums"><div class="text-[11px] font-bold text-slate-500">نقطة التعادل السنوية</div><div class="text-xl font-black mt-1 text-amber-600">${breakEvenRev > 0 ? formatNumber(breakEvenRev, 0) : 'غير متحققة'}</div></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm tabular-nums"><div class="text-[11px] font-bold text-slate-500">فترة الاسترداد</div><div class="text-xl font-black mt-1">${Number.isFinite(payback) ? `${formatNumber(payback, 1)} سنة` : '—'}</div></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm tabular-nums"><div class="text-[11px] font-bold text-slate-500">العائد على الاستثمار (ROI)</div><div class="text-xl font-black mt-1 ${roi >= 0 ? 'text-brand-700 dark:text-brand-300' : 'text-rose-600'}">${formatNumber(roi, 1)}%</div></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm tabular-nums"><div class="text-[11px] font-bold text-slate-500">صافي القيمة الحالية (NPV)</div><div class="text-xl font-black mt-1 ${npv >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatNumber(npv, 0)}</div></div>
+      `;
+
+      const verdict = document.getElementById('fb-verdict');
+      const isGood = npv > 0 && netProfit > 0;
+      verdict.innerHTML = `
+        <div class="p-4 rounded-2xl text-sm font-bold flex items-center gap-3 ${isGood ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-800'}">
+          <i data-lucide="${isGood ? 'check-circle-2' : 'alert-triangle'}" class="w-5 h-5 shrink-0"></i>
+          <span>${isGood
+            ? `المؤشرات الأولية لـ «${escapeHtml(name)}» إيجابية: يحقق صافي قيمة حالية موجباً (${formatNumber(npv, 0)})${totalInv > 0 && Number.isFinite(payback) ? ` ويسترد رأس المال خلال نحو ${formatNumber(payback, 1)} سنة.` : '.'}`
+            : `المؤشرات الأولية لـ «${escapeHtml(name)}» ضعيفة أو سلبية وفق المدخلات الحالية؛ راجع التسعير أو التكاليف أو حجم المبيعات قبل التنفيذ.`
+          }</span>
+        </div>
+      `;
+
+      // Sensitivity table (±20% revenue)
+      const calcCase = (revMult, costMult) => {
+        const r = rev * revMult;
+        const c = varC * revMult * costMult + fixC;
+        const p = r - c;
+        return p > 0 ? p * (1 - taxR) : p;
+      };
+      const best = calcCase(1.2, 1);
+      const base = netProfit;
+      const worst = calcCase(0.8, 1.1);
+      document.getElementById('fb-sensitivity').innerHTML = `
+        <h3 class="text-sm font-extrabold mb-3">تحليل الحساسية (السيناريوهات الثلاثة لصافي الربح السنوي)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center tabular-nums">
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900"><div class="text-[11px] font-bold text-rose-700 dark:text-rose-300">متشائم (مبيعات -20%، كلفة متغيرة +10%)</div><div class="text-lg font-black mt-1">${formatNumber(worst, 0)}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[11px] font-bold text-slate-500">الأساسي (الحالي)</div><div class="text-lg font-black mt-1">${formatNumber(base, 0)}</div></div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900"><div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">متفائل (مبيعات +20%)</div><div class="text-lg font-black mt-1">${formatNumber(best, 0)}</div></div>
+        </div>
+      `;
+
+      // Chart
+      const ctx = document.getElementById('fb-chart');
+      if (ctx) {
+        const isDark = document.documentElement.classList.contains('dark');
+        const textColor = isDark ? '#cbd5e1' : '#334155';
+        if (feasChartInstance) feasChartInstance.destroy();
+        feasChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: years,
+            datasets: [{
+              label: 'التدفق النقدي التراكمي',
+              data: cumCF,
+              borderColor: '#059669',
+              backgroundColor: 'rgba(5,150,105,0.15)',
+              fill: true,
+              tension: 0.2,
+              pointRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { ticks: { color: textColor, font: { family: 'Cairo' } } },
+              y: { ticks: { color: textColor, font: { family: 'Cairo' } } }
+            },
+            plugins: { legend: { labels: { color: textColor, font: { family: 'Cairo' } } } }
+          }
+        });
+      }
+      lucide.createIcons();
+    }
+
+    // --- NEW: FEASIBILITY TEMPLATES ---
+    function renderFeasibilityTemplates() {
+      return `${renderSectionHeader('feasibility-templates', '3 نماذج دراسات جدوى تعليمية جاهزة لتتعلم منها هيكل التكاليف والإيرادات والمخاطر، مع إمكانية فتح أي نموذج داخل الحاسبة بضغطة زر.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            ${FEASIBILITY_TEMPLATES.map(t => {
+              const totalInv = t.capex + t.workingCap;
+              const ebt = t.annualRev - t.varCost - t.fixedCost;
+              const net = ebt > 0 ? ebt * (1 - t.taxRate / 100) : ebt;
+              const roi = (net / totalInv) * 100;
+              return `
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-5">
+                  <div class="space-y-3">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300">${t.tag}</span>
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">${t.name}</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${t.desc}</p>
+                    <dl class="space-y-1.5 text-xs tabular-nums bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl">
+                      <div class="flex justify-between"><span class="text-slate-500">إجمالي الاستثمار:</span><span class="font-bold">${formatNumber(totalInv, 0)}</span></div>
+                      <div class="flex justify-between"><span class="text-slate-500">الإيرادات السنوية:</span><span class="font-bold">${formatNumber(t.annualRev, 0)}</span></div>
+                      <div class="flex justify-between"><span class="text-slate-500">صافي الربح السنوي (تقديري):</span><span class="font-bold text-emerald-600">${formatNumber(net, 0)}</span></div>
+                      <div class="flex justify-between"><span class="text-slate-500">العائد على الاستثمار ROI:</span><span class="font-bold text-brand-700 dark:text-brand-300">${formatNumber(roi, 1)}%</span></div>
+                    </dl>
+                    <p class="text-xs text-rose-800 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/30 p-3 rounded-xl"><strong>أبرز المخاطر:</strong> ${t.risks}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300"><strong>مفتاح النجاح:</strong> ${t.highlights}</p>
+                  </div>
+                  <button type="button" onclick="loadTemplate('${t.id}')" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition">افتح وعدّل في مولّد الجدوى</button>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>`;
+    }
+
+    // --- CALCULATORS & OFFER COMPARISON ---
+    function renderCalculators() {
+      return `${renderSectionHeader('calculators', 'جميع الحاسبات المالية في مكان واحد: المرابحة والقرض، حاسبة الزكاة، الفائدة البسيطة والمركبة، ومقارنة عرضي التمويل.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-extrabold mb-4">حاسبة المرابحة والقرض</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div><label class="block text-sm font-bold mb-1">المبلغ</label><input id="ml-amount" type="number" min="0" value="10000" oninput="calcMurabahaLoan()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+                <div><label class="block text-sm font-bold mb-1">النسبة السنوية %</label><input id="ml-rate" type="number" min="0" step="0.1" value="8" oninput="calcMurabahaLoan()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+                <div><label class="block text-sm font-bold mb-1">المدة بالأشهر</label><input id="ml-months" type="number" min="1" value="24" oninput="calcMurabahaLoan()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+                <p class="text-xs text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl">المرابحة هنا بربح محسوب على كامل المبلغ، والقرض بفائدة على الرصيد المتناقص، لذلك لا تُقارن النسبتان مباشرة. الأرقام تقديرية ولا تشمل الرسوم.</p>
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                <div id="ml-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                <div class="relative h-60 w-full"><canvas id="ml-chart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+              <h2 class="text-xl font-extrabold">حاسبة الزكاة</h2>
+              <div><label class="block text-sm font-bold mb-1">المال الزكوي الذي حال عليه الحول</label><input id="zk-wealth" type="number" min="0" value="15000" oninput="calcZakat()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+              <div><label class="block text-sm font-bold mb-1">سعر غرام الذهب عيار 24 بنفس العملة</label><input id="zk-gold" type="number" min="0" step="0.1" value="85" oninput="calcZakat()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+              <div id="zk-results"></div>
+              <p class="text-xs text-slate-500">النصاب محسوب على 85 غراماً من الذهب. راجع جهة شرعية في حالتك.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+              <h2 class="text-xl font-extrabold">الفائدة البسيطة والمركبة</h2>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-xs font-bold mb-1">المبلغ</label><input id="in-amount" type="number" value="1000" oninput="calcInterest()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">النسبة %</label><input id="in-rate" type="number" value="10" oninput="calcInterest()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">السنوات</label><input id="in-years" type="number" min="1" max="40" value="5" oninput="calcInterest()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              </div>
+              <div id="in-results" class="grid grid-cols-2 gap-3"></div>
+              <div class="relative h-44 w-full"><canvas id="in-chart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+            <h2 class="text-xl font-extrabold">مقارنة عرضي تمويل</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-xs font-bold mb-1">قسط العرض الأول</label><input id="of1-inst" type="number" value="480" oninput="compareOffers()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">عدد أشهره</label><input id="of1-months" type="number" min="1" value="24" oninput="compareOffers()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">رسومه</label><input id="of1-fees" type="number" value="250" oninput="compareOffers()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-xs font-bold mb-1">قسط العرض الثاني</label><input id="of2-inst" type="number" value="410" oninput="compareOffers()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">عدد أشهره</label><input id="of2-months" type="number" min="1" value="30" oninput="compareOffers()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+                <div><label class="block text-xs font-bold mb-1">رسومه</label><input id="of2-fees" type="number" value="100" oninput="compareOffers()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tabular-nums" /></div>
+              </div>
+            </div>
+            <div id="offers-result"></div>
+          </div>
+        </section>`;
+    }
+
+    function calcMurabahaLoan() {
+      const amount = Math.max(0, parseFloat(document.getElementById('ml-amount')?.value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('ml-rate')?.value) || 0);
+      const months = Math.max(1, parseInt(document.getElementById('ml-months')?.value, 10) || 1);
+      const murabahaProfit = amount * (rate / 100) * (months / 12);
+      const murabahaTotal = amount + murabahaProfit;
+      const murabahaMonthly = murabahaTotal / months;
+      const mr = (rate / 100) / 12;
+      const loanMonthly = mr === 0 ? amount / months : amount * (mr * Math.pow(1 + mr, months)) / (Math.pow(1 + mr, months) - 1);
+      const loanTotal = loanMonthly * months;
+      const loanInterest = Math.max(0, loanTotal - amount);
+      const res = document.getElementById('ml-results');
+      if (!res) return;
+      res.innerHTML = `
+        <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-900 tabular-nums"><div class="text-xs font-bold text-brand-700">المرابحة</div><div class="text-2xl font-black mt-1">${formatNumber(murabahaMonthly)} / شهر</div><div class="text-xs mt-2 flex justify-between"><span>الربح: ${formatNumber(murabahaProfit)}</span><span>المجموع: ${formatNumber(murabahaTotal)}</span></div></div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 tabular-nums"><div class="text-xs font-bold text-slate-600 dark:text-slate-300">القرض (متناقص)</div><div class="text-2xl font-black mt-1">${formatNumber(loanMonthly)} / شهر</div><div class="text-xs mt-2 flex justify-between"><span>الفائدة: ${formatNumber(loanInterest)}</span><span>المجموع: ${formatNumber(loanTotal)}</span></div></div>
+      `;
+      const ctx = document.getElementById('ml-chart');
+      if (!ctx) return;
+      const tc = document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#334155';
+      if (loanChartInstance) loanChartInstance.destroy();
+      loanChartInstance = new Chart(ctx, { type: 'bar', data: { labels: ['المرابحة', 'القرض'], datasets: [{ label: 'الأصل', data: [amount, amount], backgroundColor: '#0f766e', borderRadius: 6 }, { label: 'الربح/الفائدة', data: [murabahaProfit, loanInterest], backgroundColor: '#f59e0b', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { color: tc, font: { family: 'Cairo' } } }, y: { stacked: true, ticks: { color: tc, font: { family: 'Cairo' } } } }, plugins: { legend: { labels: { color: tc, font: { family: 'Cairo' } } } } } });
+    }
+
+    function calcZakat() {
+      const wealth = Math.max(0, parseFloat(document.getElementById('zk-wealth')?.value) || 0);
+      const goldPrice = Math.max(0, parseFloat(document.getElementById('zk-gold')?.value) || 0);
+      const nisab = goldPrice * 85;
+      const eligible = goldPrice > 0 && wealth >= nisab;
+      const zakat = eligible ? wealth * 0.025 : 0;
+      const box = document.getElementById('zk-results');
+      if (!box) return;
+      box.innerHTML = `<div class="p-4 rounded-2xl border tabular-nums ${eligible ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'} space-y-1.5 text-sm"><div class="flex justify-between"><span>النصاب (85غ):</span><strong>${formatNumber(nisab)}</strong></div><div class="flex justify-between"><span>الحالة:</span><strong>${goldPrice === 0 ? 'أدخل سعر الذهب' : eligible ? 'تجب الزكاة (2.5%)' : 'لم يبلغ النصاب'}</strong></div><div class="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-700"><span>مقدار الزكاة:</span><strong class="text-xl text-emerald-700 dark:text-emerald-300">${formatNumber(zakat)}</strong></div></div>`;
+    }
+
+    function calcInterest() {
+      const p = Math.max(0, parseFloat(document.getElementById('in-amount')?.value) || 0);
+      const r = Math.max(0, parseFloat(document.getElementById('in-rate')?.value) || 0) / 100;
+      const t = Math.min(100, Math.max(1, parseInt(document.getElementById('in-years')?.value, 10) || 1));
+      const res = document.getElementById('in-results');
+      if (!res) return;
+      res.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 tabular-nums"><div class="text-[11px] font-bold text-slate-500">البسيطة</div><div class="text-lg font-black">${formatNumber(p * r * t)}</div></div><div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/30 tabular-nums"><div class="text-[11px] font-bold text-sky-700">المركبة</div><div class="text-lg font-black">${formatNumber(p * Math.pow(1 + r, t) - p)}</div></div>`;
+      const labels = [], sD = [], cD = [];
+      for (let y = 1; y <= t; y++) { labels.push(`سنة ${y}`); sD.push(p * r * y); cD.push(p * Math.pow(1 + r, y) - p); }
+      const ctx = document.getElementById('in-chart');
+      if (!ctx) return;
+      const tc = document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#334155';
+      if (interestChartInstance) interestChartInstance.destroy();
+      interestChartInstance = new Chart(ctx, { type: 'line', data: { labels, datasets: [{ label: 'بسيطة', data: sD, borderColor: '#64748b' }, { label: 'مركبة', data: cD, borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,0.15)', fill: true }] }, options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: tc, font: { family: 'Cairo', size: 10 } } }, y: { ticks: { color: tc, font: { family: 'Cairo', size: 10 } } } }, plugins: { legend: { labels: { color: tc, font: { family: 'Cairo', size: 11 } } } } } });
+    }
+
+    function compareOffers() {
+      const i1 = Math.max(0, parseFloat(document.getElementById('of1-inst')?.value) || 0), m1 = Math.max(1, parseInt(document.getElementById('of1-months')?.value, 10) || 1), f1 = Math.max(0, parseFloat(document.getElementById('of1-fees')?.value) || 0);
+      const i2 = Math.max(0, parseFloat(document.getElementById('of2-inst')?.value) || 0), m2 = Math.max(1, parseInt(document.getElementById('of2-months')?.value, 10) || 1), f2 = Math.max(0, parseFloat(document.getElementById('of2-fees')?.value) || 0);
+      const t1 = i1 * m1 + f1, t2 = i2 * m2 + f2, diff = Math.abs(t1 - t2);
+      const box = document.getElementById('offers-result');
+      if (!box) return;
+      box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums"><div class="p-4 rounded-xl border ${t1 <= t2 ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-400' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}"><div class="text-xs text-slate-500">إجمالي العرض الأول</div><div class="text-2xl font-black">${formatNumber(t1)}</div></div><div class="p-4 rounded-xl border ${t2 < t1 ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-400' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}"><div class="text-xs text-slate-500">إجمالي العرض الثاني</div><div class="text-2xl font-black">${formatNumber(t2)}</div></div></div><div class="mt-3 p-3 rounded-xl bg-brand-700 text-white text-sm font-bold text-center">${t1 === t2 ? 'العرضان متساويان' : t1 < t2 ? `العرض الأول أقل تكلفة بمقدار ${formatNumber(diff)}` : `العرض الثاني أقل تكلفة بمقدار ${formatNumber(diff)}`} — المقارنة تصح إذا كان مبلغ التمويل نفسه.</div>`;
+    }
+
+    // --- LEARNING HUB (Lessons + Awareness + 15-Question Quiz) ---
+    function renderLearningHub() {
+      const total = QUIZ_QUESTIONS.length;
+      let quizHtml = '';
+      if (state.quizFinished) {
+        const score = QUIZ_QUESTIONS.reduce((a, q, i) => a + (state.quizAnswers[i] === q.correct ? 1 : 0), 0);
+        quizHtml = `<div class="text-center space-y-4 py-6"><div class="text-4xl font-black text-brand-700 dark:text-brand-300 tabular-nums">${score} / ${total}</div><p class="text-sm text-slate-600 dark:text-slate-400">أتممت الاختبار الموسّع بنجاح!</p><button type="button" onclick="restartQuiz()" class="px-6 py-2.5 rounded-xl bg-brand-700 text-white font-bold text-sm">إعادة الاختبار</button></div>`;
+      } else {
+        const q = QUIZ_QUESTIONS[state.quizIndex];
+        const chosen = state.quizAnswers[state.quizIndex];
+        const done = chosen !== undefined;
+        quizHtml = `
+          <div class="space-y-4">
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>السؤال ${state.quizIndex + 1} من ${total}</span><span>${Math.round(((state.quizIndex + (done ? 1 : 0)) / total) * 100)}%</span></div>
+            <h3 class="text-lg font-extrabold">${q.q}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-brand-500';
+                if (done) {
+                  if (idx === q.correct) cls = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+                  else if (idx === chosen) cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-900 dark:text-rose-200';
+                }
+                return `<button type="button" ${done ? 'disabled' : ''} onclick="answerQuiz(${idx})" class="text-right p-3.5 rounded-xl border-2 text-sm font-bold transition ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${done ? `<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-sm text-amber-900 dark:text-amber-200"><strong>توضيح:</strong> ${q.explain}</div><div class="flex justify-end"><button type="button" onclick="nextQuiz()" class="px-5 py-2 rounded-xl bg-brand-700 text-white font-bold text-sm">${state.quizIndex === total - 1 ? 'عرض النتيجة' : 'السؤال التالي'}</button></div>` : ''}
+          </div>`;
+      }
+      return `${renderSectionHeader('learning-hub', '4 دروس مالية قصيرة، 6 محاور توعوية، واختبار «اختبر نفسك» الموسّع من 15 سؤالاً يشمل الاقتصاد والمصارف والأعمال ودراسات الجدوى.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-extrabold mb-4 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600"></i>اختبر نفسك (15 سؤالاً)</h2>
+            ${quizHtml}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${SHORT_LESSONS.map(l => `<article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex gap-4"><div class="w-10 h-10 rounded-xl bg-brand-700 text-white font-black flex items-center justify-center shrink-0">${l.num}</div><div><h3 class="font-extrabold">${l.title}</h3><p class="text-sm mt-1">${l.text}</p><p class="text-xs text-brand-700 dark:text-brand-300 mt-1.5">${l.tip}</p></div></article>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${AWARENESS_TOPICS.map(t => `<article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5"><i data-lucide="${t.icon}" class="w-5 h-5 text-amber-600 mb-3"></i><h3 class="font-extrabold">${t.title}</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">${t.text}</p></article>`).join('')}
+          </div>
+        </section>`;
+    }
+    function answerQuiz(idx) { state.quizAnswers[state.quizIndex] = idx; renderSection(); }
+    function nextQuiz() { if (state.quizIndex >= QUIZ_QUESTIONS.length - 1) state.quizFinished = true; else state.quizIndex++; renderSection(); }
+    function restartQuiz() { state.quizIndex = 0; state.quizAnswers = {}; state.quizFinished = false; renderSection(); }
+
+    // --- GLOSSARY ---
+    function setGlossaryFilter(cat) { state.glossaryFilter = cat; renderSection(); }
+    function handleGlossaryInput(val) { state.glossaryQuery = val; const el = document.getElementById('glossary-list'); if (el) el.innerHTML = renderGlossaryCards(); }
+    function renderGlossaryCards() {
+      const q = (state.glossaryQuery || '').trim().toLowerCase();
+      const filtered = GLOSSARY_ITEMS.filter(item => (state.glossaryFilter === 'الكل' || item.category === state.glossaryFilter) && (!q || item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q)));
+      if (!filtered.length) return `<div class="col-span-full py-10 text-center text-sm text-slate-500">لا توجد نتائج مطابقة.</div>`;
+      return filtered.map(item => `
+        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1.5"><h3 class="text-sm font-extrabold">${escapeHtml(item.term)}</h3><span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${escapeHtml(item.category)}</span></div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(item.def)}</p>
+          </div>
+          <button type="button" onclick="navigateTo('${item.target}')" class="text-xs font-bold text-brand-700 dark:text-brand-400 hover:underline self-start">فتح القسم</button>
+        </article>`).join('');
+    }
+    function renderGlossary() {
+      const cats = ['الكل', ...new Set(GLOSSARY_ITEMS.map(x => x.category))];
+      return `${renderSectionHeader('glossary', `قاموس موحّد يضم ${GLOSSARY_ITEMS.length} مصطلحاً ومفهوماً وعقداً ونظاماً مع بحث فوري وتصفية بالتخصص.`)}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <input type="text" value="${escapeHtml(state.glossaryQuery)}" oninput="handleGlossaryInput(this.value)" placeholder="ابحث عن مصطلح..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <div class="flex items-center gap-2 flex-wrap">${cats.map(cat => `<button type="button" onclick="setGlossaryFilter('${cat}')" class="px-3 py-1.5 rounded-full text-xs font-bold ${state.glossaryFilter === cat ? 'bg-brand-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${cat}</button>`).join('')}</div>
+          </div>
+          <div id="glossary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${renderGlossaryCards()}</div>
+        </section>`;
+    }
+
+    // --- ASSISTANT ---
+    function renderAssistant() {
+      const sug = ['نقطة التعادل', 'نموذج العمل', 'الميزانية العمومية', 'الرأسمالية', 'المرابحة', 'بازل 3', 'التضخم'];
+      return `${renderSectionHeader('assistant', 'مساعد تعليمي ذكي يبحث في الموسوعة كلها (الاقتصاد، المصارف، الأعمال، المحاسبة، ودراسات الجدوى). إجابات تعليمية، وليست فتوى ولا نصيحة استثمارية.')}
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-[520px]">
+            <div class="px-5 py-3 bg-slate-900 text-white flex justify-between items-center"><span class="font-bold text-sm flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>المساعد التعليمي — اقتصادنا</span><span class="text-[11px] text-emerald-200">إجابات تعليمية فقط</span></div>
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-3">
+              ${state.chatMessages.map(m => `<div class="flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}"><div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${m.role === 'user' ? 'bg-brand-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'}">${escapeHtml(m.text)}</div></div>`).join('')}
+            </div>
+            <div class="px-4 py-2 border-t border-slate-100 dark:border-slate-800 flex gap-2 overflow-x-auto">${sug.map(s => `<button type="button" onclick="sendAssistantQuery('${s}')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold hover:bg-brand-50">${s}</button>`).join('')}</div>
+            <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2"><input id="chat-input" type="text" placeholder="اكتب سؤالك هنا..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm focus:outline-none" /><button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white font-bold text-sm">إرسال</button></form>
+          </div>
+        </section>`;
+    }
+    function scrollChatToBottom() { const b = document.getElementById('chat-messages'); if (b) b.scrollTop = b.scrollHeight; }
+    function handleChatSubmit(e) { e.preventDefault(); const i = document.getElementById('chat-input'); const t = (i.value || '').trim(); if (!t) return; i.value = ''; sendAssistantQuery(t); }
+    function sendAssistantQuery(query) {
+      state.chatMessages.push({ role: 'user', text: query });
+      const q = query.toLowerCase();
+      const words = q.replace(/[؟?!.,،]/g, '').split(/\s+/).filter(w => w.length > 2);
+      const matches = GLOSSARY_ITEMS.filter(item => words.some(w => item.term.toLowerCase().includes(w) || item.def.toLowerCase().includes(w)));
+      let reply = matches.length
+        ? matches.slice(0, 3).map(t => `• ${t.term} (${t.category}): ${t.def}`).join('\n\n')
+        : 'لم أجد مطابقة مباشرة. جرّب البحث عن: التضخم، الرأسمالية، المرابحة، نموذج العمل، الميزانية العمومية، دراسة الجدوى، أو بازل 3.';
+      reply += '\n\n(إجابات تعليمية، وليست فتوى ولا نصيحة استثمارية.)';
+      state.chatMessages.push({ role: 'bot', text: reply });
+      renderSection();
+    }
+
+    // --- FAQ, NEWS & OFFICIAL SOURCES ---
+    function toggleFaq(btn) { btn.closest('.accordion-item').classList.toggle('open'); }
+    function handleFaqSearch(val) {
+      state.faqQuery = val;
+      const box = document.getElementById('faq-list');
+      if (box) { box.innerHTML = renderFaqItems(); lucide.createIcons(); }
+    }
+    function renderFaqItems() {
+      const q = (state.faqQuery || '').trim().toLowerCase();
+      const filtered = FAQ_ITEMS.filter(item => !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q));
+      if (!filtered.length) return `<div class="py-6 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">لا توجد أسئلة مطابقة لبحثك.</div>`;
+      return filtered.map((item, i) => `
+        <div class="accordion-item ${i === 0 ? 'open' : ''} bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full text-right px-5 py-4 flex justify-between items-center font-bold text-sm sm:text-base"><span>${escapeHtml(item.q)}</span><i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-brand-600 shrink-0"></i></button>
+          <div class="accordion-content"><div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-2">${escapeHtml(item.a)}</div></div>
+        </div>`).join('');
+    }
+    function renderFaqAndSources() {
+      return `${renderSectionHeader('faq-sources', 'أسئلة العملاء الشائعة، قسم الأخبار المنشورة، الملفات التنظيمية، وروابط المواقع الرسمية.')}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex justify-between items-center mb-5 flex-wrap gap-2">
+              <h2 class="text-xl font-extrabold">الأخبار</h2>
+              <button type="button" onclick="navigateTo('admin')" class="px-4 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-800 dark:text-brand-200 text-xs font-bold">نشر خبر من لوحة الإدارة</button>
+            </div>
+            ${state.news.length === 0 ? `<div class="py-8 text-center text-sm text-slate-500 bg-slate-50 dark:bg-slate-800/50 rounded-2xl">لا توجد أخبار منشورة بعد.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${state.news.map(n => `<article class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="flex justify-between text-xs text-slate-500 mb-1"><span class="font-bold text-brand-700">${escapeHtml(n.source)}</span><span>${escapeHtml(n.date)}</span></div><h3 class="font-extrabold">${escapeHtml(n.title)}</h3><a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-700 hover:underline inline-flex items-center gap-1 mt-2">المصدر الرسمي <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a></article>`).join('')}</div>`}
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 max-w-4xl">
+              <h2 class="text-xl font-extrabold">أسئلة العملاء</h2>
+              <input type="text" value="${escapeHtml(state.faqQuery)}" oninput="handleFaqSearch(this.value)" placeholder="ابحث داخل أسئلة العملاء..." class="w-full sm:w-72 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div id="faq-list" class="space-y-3 max-w-4xl">
+              ${renderFaqItems()}
+            </div>
+          </div>
+
+          <!-- 6-Field Evidence & Documentation Audit Registry -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i>سجل المصادر والأدلة والوثائق (التدقيق المرجعي)</h2>
+                <p class="text-xs text-slate-500 mt-1">كل معلومة مالية أو تنظيمية تُوثَّق بـ 6 حقول: الناشر، الوثيقة المثبتة، تاريخ النشر، تاريخ التحقق، حالة الصلاحية، وفحص التعارض.</p>
+              </div>
+              <button type="button" onclick="navigateTo('admin')" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shrink-0">إضافة / تحديث دليل</button>
+            </div>
+            ${(() => {
+              const allEv = state.evidence;
+              const cntUpdated = allEv.filter(x => x.status === 'محدّثة').length;
+              const cntReview = allEv.filter(x => x.status === 'قيد المراجعة').length;
+              const cntStale = allEv.filter(x => x.status === 'تغيّرت' || x.status === 'قديمة').length;
+              const cntConflict = allEv.filter(x => x.conflict === 'يوجد تعارض').length;
+              const filters = ['الكل', 'محدّثة', 'قيد المراجعة', 'تغيّرت / قديمة', 'يوجد تعارض'];
+              const shown = allEv.filter(x => {
+                if (state.evidenceFilter === 'الكل') return true;
+                if (state.evidenceFilter === 'تغيّرت / قديمة') return x.status === 'تغيّرت' || x.status === 'قديمة';
+                if (state.evidenceFilter === 'يوجد تعارض') return x.conflict === 'يوجد تعارض';
+                return x.status === state.evidenceFilter;
+              });
+              const badgeCls = st => st === 'محدّثة'
+                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+                : st === 'قيد المراجعة'
+                ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300';
+              return `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center tabular-nums">
+                  <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900"><div class="text-2xl font-black text-emerald-700 dark:text-emerald-300">${cntUpdated}</div><div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">محدّثة وموثّقة</div></div>
+                  <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900"><div class="text-2xl font-black text-amber-700 dark:text-amber-300">${cntReview}</div><div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">قيد المراجعة</div></div>
+                  <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900"><div class="text-2xl font-black text-rose-700 dark:text-rose-300">${cntStale}</div><div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">تغيّرت / قديمة</div></div>
+                  <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-2xl font-black ${cntConflict ? 'text-rose-600' : 'text-slate-700 dark:text-slate-200'}">${cntConflict}</div><div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">تعارض مع مصدر آخر</div></div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${filters.map(fl => `<button type="button" onclick="setEvidenceFilter('${fl}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${state.evidenceFilter === fl ? 'bg-brand-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50'}">${fl}</button>`).join('')}
+                </div>
+                ${shown.length === 0 ? `<div class="py-8 text-center text-sm text-slate-500">لا توجد وثائق ضمن هذا التصنيف.</div>` : `
+                <div class="overflow-x-auto">
+                  <table class="w-full text-right text-xs sm:text-sm border-collapse min-w-[780px]">
+                    <thead>
+                      <tr class="bg-slate-900 text-white">
+                        <th class="p-3 font-bold">المعلومة / البند</th>
+                        <th class="p-3 font-bold">من نشر المعلومة؟</th>
+                        <th class="p-3 font-bold">الوثيقة المثبتة</th>
+                        <th class="p-3 font-bold">تاريخ النشر</th>
+                        <th class="p-3 font-bold">تاريخ التحقق</th>
+                        <th class="p-3 font-bold">الحالة</th>
+                        <th class="p-3 font-bold">التعارض</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                      ${shown.map(d => `
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                          <td class="p-3 font-bold text-slate-900 dark:text-white">${escapeHtml(d.title)}${d.url ? ` <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline mr-1" title="فتح المصدر الرسمي">↗</a>` : ''}</td>
+                          <td class="p-3 text-slate-700 dark:text-slate-300">${escapeHtml(d.publisher)}</td>
+                          <td class="p-3 text-slate-600 dark:text-slate-400">${escapeHtml(d.document)}</td>
+                          <td class="p-3 text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(d.publishedDate)}</td>
+                          <td class="p-3 text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(d.verifiedDate)}</td>
+                          <td class="p-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeCls(d.status)}">${escapeHtml(d.status)}</span></td>
+                          <td class="p-3 text-xs ${d.conflict === 'يوجد تعارض' ? 'text-rose-600 font-bold' : 'text-emerald-700 dark:text-emerald-400'}">${escapeHtml(d.conflict)}${d.conflictNote ? `<div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(d.conflictNote)}</div>` : ''}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>`}
+              `;
+            })()}
+          </div>
+
+          <div>
+            <h2 class="text-xl font-extrabold mb-1">المواقع الرسمية</h2>
+            <p class="text-xs text-slate-500 mb-4">روابط لمواقع الجهات نفسها. التطبيق غير تابع لها ولا شريكاً معها.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${OFFICIAL_LINKS.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:border-brand-500 transition flex flex-col justify-between gap-2"><div><div class="flex justify-between font-extrabold">${l.name}<i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i></div><p class="text-xs text-slate-500 mt-1.5">${l.desc}</p></div><span class="text-[11px] font-mono text-slate-400 truncate" dir="ltr">${l.url}</span></a>`).join('')}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    // --- ADMIN ---
+    function renderAdmin() {
+      return `${renderSectionHeader('admin', 'لوحة إدارة المحتوى ونشر الأخبار الرسمية الموثّقة بروابط HTTPS.')}
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div class="bg-gradient-to-l from-brand-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 flex justify-between items-center gap-4">
+            <div><h2 class="text-xl sm:text-2xl font-extrabold">أهلاً patrick jane. أنت مدير.</h2><p class="text-sm text-emerald-100 mt-1">أضف الأخبار الرسمية مع ذكر المصدر ورابطه المباشر لتظهر فوراً في قسم الأخبار والمصادر.</p></div>
+            <div class="bg-white/10 rounded-2xl px-5 py-3 text-center"><div class="text-2xl font-black">${state.news.length}</div><div class="text-[11px]">خبر منشور</div></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <form onsubmit="handleAddNews(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div><label class="block text-sm font-bold mb-1">عنوان الخبر</label><input id="news-title" type="text" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-sm font-bold mb-1">اسم المصدر</label><input id="news-source" type="text" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-sm font-bold mb-1">رابط المصدر (https)</label><input id="news-url" type="url" required dir="ltr" placeholder="https://www.cbi.iq/" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div class="md:col-span-3 flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 text-white font-bold text-sm">نشر الخبر</button></div>
+            </form>
+          </div>
+          ${state.news.length ? `<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm overflow-x-auto"><table class="w-full text-right text-sm min-w-[500px]"><thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-2">العنوان</th><th class="py-2">المصدر</th><th class="py-2">التاريخ</th><th class="py-2 text-left">إجراء</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800">${state.news.map(n => `<tr><td class="py-3 font-bold">${escapeHtml(n.title)}</td><td class="py-3">${escapeHtml(n.source)}</td><td class="py-3 text-xs text-slate-500">${escapeHtml(n.date)}</td><td class="py-3 text-left"><button type="button" onclick="deleteNews('${n.id}')" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">حذف</button></td></tr>`).join('')}</tbody></table></div>` : ''}
+
+          <!-- Add Evidence & Document Audit Record -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+            <h3 class="text-lg font-extrabold flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i>إضافة / توثيق دليل في سجل المصادر والوثائق</h3>
+            <form onsubmit="handleAddEvidence(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div><label class="block text-xs font-bold mb-1">اسم المعلومة أو البند</label><input id="ev-title" type="text" required placeholder="مثال: عمولات التحويل الخارجي" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">من نشر المعلومة؟ (الجهة)</label><input id="ev-pub" type="text" required placeholder="مثال: البنك المركزي العراقي" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">الوثيقة المثبتة (رقم/اسم)</label><input id="ev-doc" type="text" required placeholder="مثال: التعميم رقم ..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">تاريخ النشر</label><input id="ev-pdate" type="date" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">تاريخ التحقق</label><input id="ev-vdate" type="date" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">حالة الصلاحية</label><select id="ev-status" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><option value="محدّثة">محدّثة</option><option value="قيد المراجعة">قيد المراجعة</option><option value="تغيّرت">تغيّرت</option><option value="قديمة">قديمة</option></select></div>
+              <div><label class="block text-xs font-bold mb-1">هل يوجد مصدر يناقضها؟</label><select id="ev-conflict" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><option value="لا يوجد تعارض">لا يوجد تعارض</option><option value="يوجد تعارض">يوجد تعارض</option></select></div>
+              <div><label class="block text-xs font-bold mb-1">تفاصيل التعارض (إن وجد)</label><input id="ev-cnote" type="text" placeholder="اختياري" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">رابط الوثيقة (https)</label><input id="ev-url" type="url" dir="ltr" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" /></div>
+              <div class="md:col-span-2 lg:col-span-3 flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 text-white font-bold text-sm">حفظ الدليل في السجل</button></div>
+            </form>
+            <div class="overflow-x-auto pt-3 border-t border-slate-200 dark:border-slate-800">
+              <table class="w-full text-right text-xs min-w-[600px]">
+                <thead><tr class="text-slate-500 border-b border-slate-200 dark:border-slate-800"><th class="py-2">البند</th><th class="py-2">الجهة</th><th class="py-2">الحالة</th><th class="py-2">التعارض</th><th class="py-2 text-left">إجراء</th></tr></thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${state.evidence.map(ev => `<tr><td class="py-2.5 font-bold">${escapeHtml(ev.title)}</td><td class="py-2.5">${escapeHtml(ev.publisher)}</td><td class="py-2.5">${escapeHtml(ev.status)}</td><td class="py-2.5">${escapeHtml(ev.conflict)}</td><td class="py-2.5 text-left"><button type="button" onclick="deleteEvidence('${ev.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">حذف</button></td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>`;
+    }
+    function setEvidenceFilter(fl) { state.evidenceFilter = fl; renderSection(); }
+    function handleAddEvidence(e) {
+      e.preventDefault();
+      const url = document.getElementById('ev-url').value.trim();
+      if (url && !url.startsWith('https://')) { showToast('يجب أن يبدأ رابط الوثيقة بـ https://', 'error'); return; }
+      state.evidence.unshift({
+        id: 'ev_' + Date.now(),
+        title: document.getElementById('ev-title').value.trim(),
+        publisher: document.getElementById('ev-pub').value.trim(),
+        document: document.getElementById('ev-doc').value.trim(),
+        publishedDate: document.getElementById('ev-pdate').value,
+        verifiedDate: document.getElementById('ev-vdate').value,
+        status: document.getElementById('ev-status').value,
+        conflict: document.getElementById('ev-conflict').value,
+        conflictNote: document.getElementById('ev-cnote').value.trim(),
+        url
+      });
+      saveEvidence();
+      showToast('تم حفظ الدليل في سجل المصادر والوثائق.');
+      renderSection();
+    }
+    function deleteEvidence(id) {
+      state.evidence = state.evidence.filter(ev => ev.id !== id);
+      saveEvidence();
+      showToast('تم حذف السجل من الوثائق.', 'info');
+      renderSection();
+    }
+    function handleAddNews(e) {
+      e.preventDefault();
+      const title = document.getElementById('news-title').value.trim();
+      const source = document.getElementById('news-source').value.trim();
+      const url = document.getElementById('news-url').value.trim();
+      if (!url.startsWith('https://')) { showToast('يجب أن يبدأ الرابط بـ https://', 'error'); return; }
+      const date = new Date().toLocaleDateString('ar-IQ', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      state.news.unshift({ id: 'n_' + Date.now(), title, source, url, date });
+      saveNews();
+      showToast('تم نشر الخبر بنجاح.');
+      renderSection();
+    }
+    function deleteNews(id) { state.news = state.news.filter(n => n.id !== id); saveNews(); showToast('تم حذف الخبر.', 'info'); renderSection(); }
+
+    function syncFromHash() {
+      const hash = (location.hash || '').replace('#', '');
+      const validIds = new Set(['home', ...PILLARS.flatMap(p => p.sections.map(s => s.id))]);
+      if (validIds.has(hash) && hash !== state.currentSection) {
+        state.currentSection = hash;
+        renderSection();
+        updateActiveNav();
+      }
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderNavigation();
+      const hash = (location.hash || '').replace('#', '');
+      const validIds = new Set(['home', ...PILLARS.flatMap(p => p.sections.map(s => s.id))]);
+      if (validIds.has(hash)) state.currentSection = hash;
+      renderSection();
+      updateActiveNav();
+    });
+  </script>
+
+  <!-- Banking-Style Mobile Bottom Navigation Bar -->
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="grid grid-cols-5 h-16">
+      <button type="button" data-bnav="home" onclick="navigateTo('home')" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+        <i data-lucide="home" class="w-5 h-5"></i><span>الرئيسية</span>
+      </button>
+      <button type="button" data-bnav="islamic-banks" onclick="navigateTo('islamic-banks')" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+        <i data-lucide="landmark" class="w-5 h-5"></i><span>المصارف</span>
+      </button>
+      <button type="button" data-bnav="feasibility-builder" onclick="navigateTo('feasibility-builder')" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+        <i data-lucide="clipboard-check" class="w-5 h-5"></i><span>الجدوى</span>
+      </button>
+      <button type="button" data-bnav="calculators" onclick="navigateTo('calculators')" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+        <i data-lucide="calculator" class="w-5 h-5"></i><span>الحاسبات</span>
+      </button>
+      <button type="button" data-bnav="assistant" onclick="navigateTo('assistant')" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+        <i data-lucide="sparkles" class="w-5 h-5"></i><span>المساعد</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Install App Modal -->
+  <div id="install-modal" onclick="if(event.target===this) closeInstallModal()" class="hidden fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-brand-800 text-amber-300 flex items-center justify-center shadow">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">تثبيت تطبيق «اقتصادنا»</h3>
+            <p class="text-xs text-slate-500">يفتح بملء الشاشة على أي جهاز مثل التطبيقات المصرفية</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>أندرويد (Chrome):</strong> اضغط قائمة النقاط الثلاث ⋮ ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>آيفون وآيباد (Safari):</strong> اضغط زر المشاركة ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>الكمبيوتر (Chrome / Edge):</strong> اضغط أيقونة التثبيت في شريط العنوان لتشغيله كبرنامج مستقل.</div>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-[11px] text-amber-900 dark:text-amber-200">
+        ملاحظة: لتفعيل التثبيت المباشر على جميع الأجهزة، ارفع ملف <code>eqtisaduna.html</code> على استضافة مجانية تدعم <code>HTTPS</code> (مثل GitHub Pages أو Netlify أو Cloudflare Pages).
+      </div>
+      <button id="pwa-install-btn" type="button" onclick="triggerNativeInstall()" class="hidden w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm">تثبيت الآن مباشرةً</button>
+      <button type="button" onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold text-sm">حسناً</button>
+    </div>
+  </div>
+</body>
+</html>

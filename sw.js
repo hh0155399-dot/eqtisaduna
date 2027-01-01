@@ -1,7 +1,10 @@
-const CACHE_NAME = 'eqtisaduna-v1';
+const CACHE_NAME = 'eqtisaduna-v2';
 const CORE_ASSETS = [
-  '/eqtisaduna/eqtisaduna.html',
-  '/eqtisaduna/manifest.json'
+  '/',
+  '/eqtisaduna.html',
+  '/manifest.json',
+  '/1798798030044.png',
+  '/1798798033384.png'
 ];
 
 self.addEventListener('install', (event) => {
